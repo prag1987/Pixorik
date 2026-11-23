@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pixorik — Mobile app design & development studio</title>
-<meta name="description" content="Pixorik designs and builds mobile apps for US and global businesses. 20+ years of experience, 30+ apps live on the App Store and Google Play.">
+<meta name="description" content="Pixorik designs, tests and builds mobile apps with AI-assisted delivery. Your live MVP in 20 days. 21+ years of experience, 30+ apps live on the App Store and Google Play.">
 <meta name="theme-color" content="#0A0F2F">
 <link rel="canonical" href="https://pixorik.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pixorik">
 <meta property="og:title" content="Pixorik — We design and build apps that ship">
-<meta property="og:description" content="Mobile app design and development studio. 20+ years of experience, 30+ apps live on the App Store and Google Play.">
+<meta property="og:description" content="AI-assisted app design, QA and development studio. Your live MVP in 20 days. 21+ years of experience, 30+ apps live.">
 <meta property="og:url" content="https://pixorik.com/">
 <meta property="og:image" content="https://pixorik.com/assets/ux/ux-1.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -66,7 +66,7 @@
   @media(max-width:820px){.nav-links{display:none}}
 
   /* ---------- HERO ---------- */
-  .hero{padding:88px 0 0}
+  .hero{padding:56px 0 0}
   .hero h1{font-size:clamp(46px,8.4vw,112px);line-height:.94;font-weight:900;letter-spacing:-.055em;max-width:11ch}
   .hero-row{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:36px}
   .hero-lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:34em;line-height:1.55}
@@ -335,6 +335,17 @@
   /* scroll reveal */
   .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
   .rv.in{opacity:1;transform:none}
+  .steps.s5{grid-template-columns:repeat(5,1fr)}
+  .mvp-note{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;justify-content:space-between;padding-top:28px;border-top:1px solid var(--line)}
+  .mvp-note p{color:var(--muted);font-size:15px;max-width:40em}
+  .steps .when{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cobalt);margin-bottom:4px}
+  @media(max-width:980px){.steps.s5{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:600px){.steps.s5{grid-template-columns:1fr}}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);margin-bottom:28px}
+  .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 4px rgba(36,70,232,.16)}
+  .hero h1 .acc{color:var(--cobalt)}
+  @media(max-width:600px){.hero-cta{flex-direction:column;width:100%}.hero-cta .btn{width:100%;padding:17px 24px}}
+  @media(max-width:600px){.hero{padding-top:24px}.eyebrow{margin-bottom:20px}}
 </style>
 </head>
 <body>
@@ -343,24 +354,25 @@
   <div class="wrap nav-in">
     <a href="#top" class="brand"><img src="assets/brand/pixorik-logo.svg" alt="">Pixorik</a>
     <div class="nav-links">
-      <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a>
+      <a href="#work">Work</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a>
     </div>
     <div class="nav-right">
       <a href="#contact" class="btn btn-ink btn-sm">Start a project</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileLinks"><span></span></button>
     </div>
   </div>
-  <div class="mobile-links" id="mobileLinks"><a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="mobile-links" id="mobileLinks"><a href="#work">Work</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <h1>We design and build apps that ship.</h1>
+    <div class="eyebrow"><i></i>Design, development and testing, end to end</div>
+    <h1>AI-assisted. Your MVP live in <span class="acc">20 days.</span></h1>
     <div class="hero-row">
-      <p class="hero-lead">Pixorik takes your idea from the first wireframe to a live app on the App Store and Google Play. <strong>20+ years of building, 30+ apps live</strong>, for clients across the US, UK and beyond.</p>
+      <p class="hero-lead">We take your idea from the first wireframe to a live app, end to end. AI&#8209;assisted workflows keep it fast, and senior designers and engineers review every step. <strong>21+ years of experience, 30+ apps live</strong>, for clients across the US, UK and beyond.</p>
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-ink">Start your project</a>
-        <a href="#work" class="btn btn-line">See our apps</a>
+        <a href="#contact" class="btn btn-ink">Start your MVP</a>
+        <a href="#mvp" class="btn btn-line">See the 20-day plan</a>
       </div>
     </div>
   </div>
@@ -371,10 +383,10 @@
 
 <div class="wrap">
   <div class="trust rv" aria-label="Pixorik at a glance">
-    <div><b>20+</b><span>years building mobile, web and cloud products</span></div>
+    <div><b>21+</b><span>years building mobile, web and cloud products</span></div>
     <div><b>30+</b><span>apps live on the App Store and Google Play</span></div>
     <div><a href="https://www.fiverr.com/s/jjAY9yZ" target="_blank" rel="noopener"><b>100+ ★★★★★</b><span>five-star client reviews on Fiverr ↗</span></a></div>
-    <div><b>1 team</b><span>design, engineering and launch under one roof</span></div>
+    <div><b>2 seniors</b><span>design, QA and engineering, end to end</span></div>
   </div>
 </div>
 
@@ -474,10 +486,30 @@
         <div class="tools"><span>iOS</span><span>Android</span><span>React Native</span><span>AWS</span></div>
       </div>
       <div>
-        <h3>Launch and support</h3>
-        <p>Store submission, release management and ongoing production support. We stay on after launch, not just until it.</p>
-        <div class="tools"><span>App Store</span><span>Google Play</span><span>Monitoring</span></div>
+        <h3>Testing, launch and support</h3>
+        <p>Pre-launch testing and app review with a clear bug and usability report, then store submission, release management and ongoing production support.</p>
+        <div class="tools"><span>QA</span><span>App Store</span><span>Google Play</span><span>Monitoring</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="mvp">
+  <div class="wrap">
+    <div class="head">
+      <h2>Idea to live MVP in 20 days.</h2>
+      <p>AI-assisted, senior-reviewed delivery. We use AI across design, build and testing to move fast, and a senior designer and engineer check everything before it ships.</p>
+    </div>
+    <ol class="steps s5">
+      <li><h3><span class="when">Days 1–3</span>Scope</h3><p>We lock the one core problem, the must-have features and the main user flow.</p></li>
+      <li><h3><span class="when">Days 4–7</span>Design</h3><p>Wireframes and a clickable Figma prototype that you approve before we build.</p></li>
+      <li><h3><span class="when">Days 8–15</span>Build</h3><p>AI-assisted development, reviewed by our senior engineer. You see a working build every few days.</p></li>
+      <li><h3><span class="when">Days 16–18</span>Test</h3><p>QA across devices and edge cases, with a clear bug and usability report.</p></li>
+      <li><h3><span class="when">Days 19–20</span>Go live</h3><p>Store or web release. Your MVP is live and in users' hands.</p></li>
+    </ol>
+    <div class="mvp-note">
+      <p>For a defined-scope web or mobile MVP, agreed on the first call. One senior team from first call to launch, with no hand-offs between agencies.</p>
+      <a href="#contact" class="btn btn-ink">Start a project</a>
     </div>
   </div>
 </section>
@@ -511,15 +543,15 @@
           <div class="avatar"><!-- photo: <img src="assets/team/vineet.jpg" alt="Vineet Patidar"> -->VP</div>
           <div><h3>Vineet Patidar</h3><div class="role">Engineering lead, mobile and cloud architect</div></div>
         </div>
-        <p>20+ years designing and shipping mobile, web and cloud-native platforms for US, UK and international clients. He turns business requirements into scalable, real-time systems and leads the engineering behind every build.</p>
+        <p>21 years in development, still hands-on in backend and cloud. He has designed and shipped mobile, web and cloud-native platforms for US, UK and international clients, and leads the engineering behind every build.</p>
         <div class="links"><a class="link" href="https://www.linkedin.com/in/vineet-patidar-41941713/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
       </article>
       <article class="person">
         <div class="person-top">
           <div class="avatar"><!-- photo: <img src="assets/team/pragyesh.jpg" alt="Pragyesh Mishra"> -->PM</div>
-          <div><h3>Pragyesh Mishra</h3><div class="role">Design lead, product and UI/UX</div></div>
+          <div><h3>Pragyesh Mishra</h3><div class="role">Design and QA lead, product and UI/UX</div></div>
         </div>
-        <p>14+ years designing mobile app and SaaS interfaces for US and European clients. He turns complex products into clean, intuitive experiences people enjoy using.</p>
+        <p>14+ years across software testing and product design, working on mobile app and SaaS interfaces for US and European clients. He catches what breaks and what confuses users, and turns complex products into clean, intuitive experiences.</p>
         <div class="links">
           <a class="link" href="https://www.linkedin.com/in/pragyesh-mishra/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a class="link" href="https://www.fiverr.com/s/jjAY9yZ" target="_blank" rel="noopener">Fiverr ↗</a>
@@ -528,7 +560,7 @@
     </div>
     <div class="proof">
       <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-      <p>Our design lead earned 100+ five-star reviews on Fiverr from clients across the US and Europe. Now we build products end to end as Pixorik.</p>
+      <p>Our design and QA lead earned 100+ five-star reviews on Fiverr from clients across the US and Europe. Now we build products end to end as Pixorik.</p>
       <a class="link" href="https://www.fiverr.com/s/jjAY9yZ" target="_blank" rel="noopener">Read the reviews ↗</a>
     </div>
   </div>
@@ -593,7 +625,7 @@
   </div>
 </footer>
 
-<a href="#contact" class="btn btn-ink m-cta" id="mCta">Start your project</a>
+<a href="#contact" class="btn btn-ink m-cta" id="mCta">Start a project</a>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sName">
   <div class="sheet-in">
