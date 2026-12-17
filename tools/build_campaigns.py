@@ -284,9 +284,7 @@ def pricing_block(prefix=""):
           <div class="care"><b>Monthly plan includes</b><ul>{mon}</ul></div>
           <a href="#contact" class="btn {btn}" data-plan="{e(t["name"])}">Choose {e(t["name"])}</a>
         </div>""")
-    return f"""<div class="price-top"><p>Prices are shown in your local currency. One-time setup, then a small monthly plan.</p>
-      <div class="cur-switch" role="group" aria-label="Currency"><button type="button" data-cur="INR" aria-pressed="false">₹ INR</button><button type="button" data-cur="GBP" aria-pressed="false">£ GBP</button><button type="button" data-cur="USD" aria-pressed="true">$ USD</button></div>
-    </div>
+    return f"""<div class="price-top"><p>One-time setup, then a small monthly plan that keeps everything running.</p></div>
     <p class="offer" data-cur-only="INR" hidden><b>Launch offer:</b> pay for 12 months of your monthly plan up front and pay for only 10.</p>
     <div class="prices">{"".join(cards)}</div>
     <p class="price-note">*WhatsApp messages run through your own WhatsApp Business account; Meta's small per-message fees are paid directly to Meta. Extra pages or custom features are quoted on the call, and you always get a fixed quote before we start.</p>"""
