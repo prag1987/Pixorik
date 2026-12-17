@@ -37,3 +37,21 @@ WHAT'S ALREADY DONE
 HOW TO HOST (easiest)
   - Go to netlify.com (free). Drag the whole "pixorik" folder onto it.
   - It goes live with a free URL. Later connect your pixorik.com domain.
+
+CAMPAIGN PAGES, PRICING AND WHATSAPP (Dec 2026)
+  - One landing page per product, for ads, Instagram DMs and outreach:
+      /salon-booking-website/        Bloom Makeovers (live)
+      /hair-salon-deposit-booking/   Coal and Curls (demo)
+      /dental-clinic-website/        Molara Dental Care (demo)
+      /skin-clinic-website/          Dermelle Skin Clinic (demo)
+      /restaurant-website/           The Concept Headquarters (live)
+      /turf-booking-website/         Dynamic Sports Hub (live)
+    They are generated: edit the copy in tools/build_campaigns.py, then run
+      python3 tools/build_campaigns.py
+    That rewrites the six pages and the pricing block on the home page.
+  - Prices and the WhatsApp number live in assets/site-config.js.
+    Visitors in India see INR, in the UK GBP, everyone else USD (guessed from the
+    time zone, no tracking). Visitors can switch, and a link can force a currency:
+      https://pixorik.com/salon-booking-website/?currency=GBP
+  - What each plan (Starter, Booking, Pro) includes: TIERS in tools/build_campaigns.py.
+  - Every enquiry email says which page, plan and currency it came from.

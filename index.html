@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pixorik — Apps and booking websites, designed and built end to end</title>
-<meta name="description" content="Pixorik designs, builds and launches mobile apps and booking websites with AI-assisted delivery. Your live MVP in 20 days. 21+ years of experience, 30+ apps live on the App Store and Google Play.">
+<meta name="description" content="Pixorik builds booking websites for salons, clinics, restaurants and turfs, and mobile apps and MVPs for founders. AI-assisted, senior-reviewed delivery. 21+ years of experience, 30+ apps live.">
 <meta name="theme-color" content="#0A0F2F">
 <link rel="canonical" href="https://pixorik.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pixorik">
-<meta property="og:title" content="Pixorik — We design and build apps that ship">
-<meta property="og:description" content="AI-assisted app design, QA and development studio. Your live MVP in 20 days. 21+ years of experience, 30+ apps live.">
+<meta property="og:title" content="Pixorik — Booking websites and apps, designed and built end to end">
+<meta property="og:description" content="Booking websites for local businesses and app MVPs for founders. AI-assisted, senior-reviewed. 21+ years of experience, 30+ apps live.">
 <meta property="og:url" content="https://pixorik.com/">
 <meta property="og:image" content="https://pixorik.com/assets/ux/ux-1.webp">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/pricing.css">
 <style>
   :root{
     --paper:#F3F5F8;
@@ -391,6 +392,38 @@
   .prod-cta p{color:rgba(255,255,255,.72);font-size:16px}
   .prod-cta .btn{align-self:flex-start;background:var(--sky);color:var(--ink);margin-top:6px}
   .prod-cta .btn:hover{background:#fff}
+
+  /* ---------- HOME ADDITIONS: two paths, pricing, FAQ, WhatsApp ---------- */
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+  @media(max-width:820px){.paths{grid-template-columns:1fr}}
+  .path{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--white);border:1.5px solid var(--line);border-radius:var(--radius-md);padding:22px 24px;transition:border-color .15s,box-shadow .2s}
+  .path:hover{border-color:var(--ink);box-shadow:0 18px 40px -24px rgba(10,15,47,.4)}
+  .path small{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--cobalt)}
+  .path b{font-size:22px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
+  .path span{color:var(--muted);font-size:15.5px}
+  .path em{font-style:normal;font-weight:700;margin-top:6px}
+  .path em::after{content:" →"}
+  .path em span{color:inherit;font-size:inherit}
+  .hero-row{grid-template-columns:1fr}
+  #pricing{padding-top:72px}
+  #pricing .price .btn{padding:13px 22px;font-size:15px}
+  #faq{padding-top:40px}
+  .faq{max-width:860px}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;list-style:none;padding:22px 40px 22px 0;font-size:19px;font-weight:700;letter-spacing:-.015em;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:18px;font-size:26px;font-weight:500;color:var(--cobalt);transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{padding:0 40px 22px 0;color:var(--muted)}
+  .btn-wa{background:#1FA855;color:#fff}.btn-wa:hover{background:#178A45}
+  [data-wa][hidden]{display:none!important}
+  @media(max-width:520px){.nav-right .btn-wa{display:none!important}}
+  .reach{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .p-more{font-size:14.5px;font-weight:700;color:var(--cobalt);text-decoration:none;margin-top:-2px}
+  .p-more:hover{text-decoration:underline}
+  .foot-cols{display:flex;gap:48px;flex-wrap:wrap}
+  .foot-cols div{display:flex;flex-direction:column;gap:8px}
+  .foot-cols b{color:var(--ink);font-size:14px}
 </style>
 </head>
 <body>
@@ -399,30 +432,31 @@
   <div class="wrap nav-in">
     <a href="#top" class="brand"><img src="assets/brand/pixorik-logo.svg" alt="">Pixorik</a>
     <div class="nav-links">
-      <a href="#products">Booking sites</a><a href="#work">Apps</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a>
+      <a href="#products">Booking sites</a><a href="#pricing">Pricing</a><a href="#work">Apps</a><a href="#mvp">20-day MVP</a><a href="#about">About</a><a href="#faq">FAQ</a>
     </div>
     <div class="nav-right">
+      <a class="btn btn-wa btn-sm" data-wa data-wa-text="Hi Pixorik, I would like to talk about a project." hidden>WhatsApp</a>
       <a href="#contact" class="btn btn-ink btn-sm">Start a project</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileLinks"><span></span></button>
     </div>
   </div>
-  <div class="mobile-links" id="mobileLinks"><a href="#products">Booking sites</a><a href="#work">Apps</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="mobile-links" id="mobileLinks"><a href="#products">Booking sites</a><a href="#pricing">Pricing</a><a href="#work">Apps</a><a href="#mvp">20-day MVP</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="eyebrow"><i></i>Design, development and testing, end to end</div>
-    <h1>AI-assisted. Your MVP live in <span class="acc">20 days.</span></h1>
+    <div class="eyebrow"><i></i>AI-assisted. Senior-reviewed. 21+ years.</div>
+    <h1>Websites that take bookings. Apps that <span class="acc">ship.</span></h1>
     <div class="hero-row">
-      <p class="hero-lead">We design, build and launch mobile apps and booking websites, from the first wireframe to live. AI&#8209;assisted workflows keep it fast, and senior designers and engineers review every step. <strong>21+ years of experience, 30+ apps live</strong>, for clients across the US, UK and beyond.</p>
-      <div class="hero-cta">
-        <a href="#contact" class="btn btn-ink">Start your MVP</a>
-        <a href="#products" class="btn btn-line">See live work</a>
-      </div>
+      <p class="hero-lead">We design, build and launch booking websites for local businesses and mobile apps for founders, from the first sketch to live. AI speeds up design, code and testing, and two senior leads review every step. <strong>30+ apps live and real businesses taking bookings</strong>, for clients across India, the US and the UK.</p>
+    </div>
+    <div class="paths">
+      <a class="path" href="#products"><small>I run a business</small><b>A booking website for my salon, clinic, restaurant or turf</b><span>Clients book online 24x7. Designed in your brand, live on your domain.</span><em>From <span data-price="starter_setup">$349</span>. See live examples</em></a>
+      <a class="path" href="#mvp"><small>I'm building a product</small><b>A mobile app or MVP, designed, built and tested</b><span>iOS, Android and web. One senior team from the first call to the store release.</span><em>Live MVP in 20 days. See how</em></a>
     </div>
   </div>
   <div class="strip" aria-label="Screens from apps we've shipped">
-    <div class="strip-track" id="strip"><button class="phone" type="button" data-i="0" aria-label="Open MMAI Angel"><img src="assets/shots/mmai-2.webp" alt=""></button><button class="phone" type="button" data-i="2" aria-label="Open Tap It Clean"><img src="assets/shots/tapit-1.webp" alt=""></button><button class="phone" type="button" data-i="8" aria-label="Open Palm Springs Modernism Tour"><img src="assets/shots/palmsprings-1.webp" alt=""></button><button class="phone" type="button" data-i="3" aria-label="Open Brownsville Mosquito Notices"><img src="assets/shots/brownsville-2.webp" alt=""></button><button class="phone" type="button" data-i="1" aria-label="Open Mr. Know It All Towing"><img src="assets/shots/towing-2.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="7" aria-label="Open UC Davis BRD"><img src="assets/shots/ucdavis-3.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="0" aria-label="Open MMAI Angel"><img src="assets/shots/mmai-1.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="2" aria-label="Open Tap It Clean"><img src="assets/shots/tapit-3.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="8" aria-label="Open Palm Springs Modernism Tour"><img src="assets/shots/palmsprings-3.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="1" aria-label="Open Mr. Know It All Towing"><img src="assets/shots/towing-4.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="3" aria-label="Open Brownsville Mosquito Notices"><img src="assets/shots/brownsville-1.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="7" aria-label="Open UC Davis BRD"><img src="assets/shots/ucdavis-2.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="0" aria-hidden="true" tabindex="-1" aria-label="Open MMAI Angel"><img src="assets/shots/mmai-2.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="2" aria-hidden="true" tabindex="-1" aria-label="Open Tap It Clean"><img src="assets/shots/tapit-1.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="8" aria-hidden="true" tabindex="-1" aria-label="Open Palm Springs Modernism Tour"><img src="assets/shots/palmsprings-1.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="3" aria-hidden="true" tabindex="-1" aria-label="Open Brownsville Mosquito Notices"><img src="assets/shots/brownsville-2.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="1" aria-hidden="true" tabindex="-1" aria-label="Open Mr. Know It All Towing"><img src="assets/shots/towing-2.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="7" aria-hidden="true" tabindex="-1" aria-label="Open UC Davis BRD"><img src="assets/shots/ucdavis-3.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="0" aria-hidden="true" tabindex="-1" aria-label="Open MMAI Angel"><img src="assets/shots/mmai-1.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="2" aria-hidden="true" tabindex="-1" aria-label="Open Tap It Clean"><img src="assets/shots/tapit-3.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="8" aria-hidden="true" tabindex="-1" aria-label="Open Palm Springs Modernism Tour"><img src="assets/shots/palmsprings-3.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="1" aria-hidden="true" tabindex="-1" aria-label="Open Mr. Know It All Towing"><img src="assets/shots/towing-4.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="3" aria-hidden="true" tabindex="-1" aria-label="Open Brownsville Mosquito Notices"><img src="assets/shots/brownsville-1.webp" alt="" loading="lazy"></button><button class="phone" type="button" data-i="7" aria-hidden="true" tabindex="-1" aria-label="Open UC Davis BRD"><img src="assets/shots/ucdavis-2.webp" alt="" loading="lazy"></button></div>
+    <div class="strip-track" id="strip"><button class="phone" type="button" data-i="0" aria-label="Open MMAI Angel"><img src="assets/shots/mmai-2.webp" alt=""></button><button class="phone" type="button" data-i="2" aria-label="Open Tap It Clean"><img src="assets/shots/tapit-1.webp" alt=""></button><button class="phone" type="button" data-i="8" aria-label="Open Palm Springs Modernism Tour"><img src="assets/shots/palmsprings-1.webp" alt=""></button><button class="phone" type="button" data-i="3" aria-label="Open Brownsville Mosquito Notices"><img src="assets/shots/brownsville-2.webp" alt=""></button><button class="phone" type="button" data-i="1" aria-label="Open Mr. Know It All Towing"><img src="assets/shots/towing-2.webp" alt=""></button><button class="phone" type="button" data-i="7" aria-label="Open UC Davis BRD"><img src="assets/shots/ucdavis-3.webp" alt=""></button><button class="phone" type="button" data-i="0" aria-label="Open MMAI Angel"><img src="assets/shots/mmai-1.webp" alt=""></button><button class="phone" type="button" data-i="2" aria-label="Open Tap It Clean"><img src="assets/shots/tapit-3.webp" alt=""></button><button class="phone" type="button" data-i="8" aria-label="Open Palm Springs Modernism Tour"><img src="assets/shots/palmsprings-3.webp" alt=""></button><button class="phone" type="button" data-i="1" aria-label="Open Mr. Know It All Towing"><img src="assets/shots/towing-4.webp" alt=""></button><button class="phone" type="button" data-i="3" aria-label="Open Brownsville Mosquito Notices"><img src="assets/shots/brownsville-1.webp" alt=""></button><button class="phone" type="button" data-i="7" aria-label="Open UC Davis BRD"><img src="assets/shots/ucdavis-2.webp" alt=""></button><button class="phone" type="button" data-i="0" aria-hidden="true" tabindex="-1" aria-label="Open MMAI Angel"><img src="assets/shots/mmai-2.webp" alt=""></button><button class="phone" type="button" data-i="2" aria-hidden="true" tabindex="-1" aria-label="Open Tap It Clean"><img src="assets/shots/tapit-1.webp" alt=""></button><button class="phone" type="button" data-i="8" aria-hidden="true" tabindex="-1" aria-label="Open Palm Springs Modernism Tour"><img src="assets/shots/palmsprings-1.webp" alt=""></button><button class="phone" type="button" data-i="3" aria-hidden="true" tabindex="-1" aria-label="Open Brownsville Mosquito Notices"><img src="assets/shots/brownsville-2.webp" alt=""></button><button class="phone" type="button" data-i="1" aria-hidden="true" tabindex="-1" aria-label="Open Mr. Know It All Towing"><img src="assets/shots/towing-2.webp" alt=""></button><button class="phone" type="button" data-i="7" aria-hidden="true" tabindex="-1" aria-label="Open UC Davis BRD"><img src="assets/shots/ucdavis-3.webp" alt=""></button><button class="phone" type="button" data-i="0" aria-hidden="true" tabindex="-1" aria-label="Open MMAI Angel"><img src="assets/shots/mmai-1.webp" alt=""></button><button class="phone" type="button" data-i="2" aria-hidden="true" tabindex="-1" aria-label="Open Tap It Clean"><img src="assets/shots/tapit-3.webp" alt=""></button><button class="phone" type="button" data-i="8" aria-hidden="true" tabindex="-1" aria-label="Open Palm Springs Modernism Tour"><img src="assets/shots/palmsprings-3.webp" alt=""></button><button class="phone" type="button" data-i="1" aria-hidden="true" tabindex="-1" aria-label="Open Mr. Know It All Towing"><img src="assets/shots/towing-4.webp" alt=""></button><button class="phone" type="button" data-i="3" aria-hidden="true" tabindex="-1" aria-label="Open Brownsville Mosquito Notices"><img src="assets/shots/brownsville-1.webp" alt=""></button><button class="phone" type="button" data-i="7" aria-hidden="true" tabindex="-1" aria-label="Open UC Davis BRD"><img src="assets/shots/ucdavis-2.webp" alt=""></button></div>
   </div>
 </header>
 
@@ -459,7 +493,8 @@
           <h3>The Concept Headquarters</h3><div class="p-kind">Restaurant and lounge website · Lucknow</div>
           <p>A rooftop lounge site with a turning-table menu showcase, table reservations and party bookings for birthdays and celebrations.</p>
           <div class="p-chips"><span>Menu showcase</span><span>Table reservations</span><span>Party bookings</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://theconceptheadquarters.in/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+          <a class="p-more" href="restaurant-website/">Features and pricing for restaurants →</a>
+          <div class="p-actions"><a class="btn btn-ink" href="https://theconceptheadquarters.in/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line" href="restaurant-website/">Build one like this</a></div>
         </div>
       </article>
       <article class="prod" data-use="salon">
@@ -471,7 +506,8 @@
           <h3>Bloom Makeovers</h3><div class="p-kind">Salon booking website · Lucknow</div>
           <p>Clients pick a service and a time online and pay at the salon. Combo offers, Google reviews, an Instagram gallery and a dashboard for the owner.</p>
           <div class="p-chips"><span>Online booking</span><span>WhatsApp</span><span>Email confirmations</span><span>Owner dashboard</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://bloom-makeovers.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+          <a class="p-more" href="salon-booking-website/">Features and pricing for salons →</a>
+          <div class="p-actions"><a class="btn btn-ink" href="https://bloom-makeovers.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line" href="salon-booking-website/">Build one like this</a></div>
         </div>
       </article>
       <article class="prod" data-use="salon">
@@ -483,7 +519,8 @@
           <h3>Coal and Curls</h3><div class="p-kind">Hair salon booking website · London</div>
           <p>Booking with a deposit that holds the chair and comes off the total, plus a shop for hair and care and a courses page.</p>
           <div class="p-chips"><span>Deposit booking</span><span>Stripe</span><span>Shop</span><span>Courses</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://pixorik-booking.web.app/?site=coal-and-curls" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+          <a class="p-more" href="hair-salon-deposit-booking/">Features and pricing for hair salons →</a>
+          <div class="p-actions"><a class="btn btn-ink" href="https://pixorik-booking.web.app/?site=coal-and-curls" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line" href="hair-salon-deposit-booking/">Build one like this</a></div>
         </div>
       </article>
       <article class="prod" data-use="dental">
@@ -495,7 +532,8 @@
           <h3>Molara Dental Care</h3><div class="p-kind">Dental clinic booking website · Austin</div>
           <p>Patients pick a visit and a time, hold it with a small deposit and get a reminder. Every service shows its price and how long it takes.</p>
           <div class="p-chips"><span>Deposit booking</span><span>Reminders</span><span>Team profiles</span><span>Shop</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://molara-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+          <a class="p-more" href="dental-clinic-website/">Features and pricing for dental clinics →</a>
+          <div class="p-actions"><a class="btn btn-ink" href="https://molara-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line" href="dental-clinic-website/">Build one like this</a></div>
         </div>
       </article>
       <article class="prod" data-use="skin">
@@ -507,7 +545,8 @@
           <h3>Dermelle Skin Clinic</h3><div class="p-kind">Skin clinic booking website · Miami</div>
           <p>Clients choose a treatment and a specialist, leave a deposit and the room is held. Includes a skincare shop and a results page.</p>
           <div class="p-chips"><span>Treatment booking</span><span>Specialists</span><span>Deposits</span><span>Skincare shop</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://dermelle-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+          <a class="p-more" href="skin-clinic-website/">Features and pricing for skin clinics →</a>
+          <div class="p-actions"><a class="btn btn-ink" href="https://dermelle-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line" href="skin-clinic-website/">Build one like this</a></div>
         </div>
       </article>
       <article class="prod" data-use="turf">
@@ -519,7 +558,8 @@
           <h3>Dynamic Sports Hub</h3><div class="p-kind">Turf slot booking website · Sitapur</div>
           <p>A box cricket turf where players pick a date and hourly slots and book online. Shows live availability, peak and off-peak rates, turf rules and photos.</p>
           <div class="p-chips"><span>Slot booking</span><span>Live availability</span><span>Peak rates</span><span>Owner login</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://dynamic-sports-hub.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+          <a class="p-more" href="turf-booking-website/">Features and pricing for turfs →</a>
+          <div class="p-actions"><a class="btn btn-ink" href="https://dynamic-sports-hub.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line" href="turf-booking-website/">Build one like this</a></div>
         </div>
       </article>
       <article class="prod prod-cta">
@@ -533,6 +573,44 @@
       <li><b>2. We design it in your brand</b><span>Your photos, colours and wording. You approve it before it goes live.</span></li>
       <li><b>3. It goes live on your domain</b><span>Customers book from their phone, and you manage bookings from your own dashboard.</span></li>
     </ol>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <h2>Booking website plans.</h2>
+      <p>One-time setup, then a small monthly plan that keeps everything running. Apps and MVPs are quoted on a call, with a fixed price before we start.</p>
+    </div>
+    <!-- PRICING:START (generated by tools/build_campaigns.py, edit there) -->
+    <div class="price-top"><p>Prices are shown in your local currency. One-time setup, then a small monthly plan.</p>
+      <div class="cur-switch" role="group" aria-label="Currency"><button type="button" data-cur="INR" aria-pressed="false">₹ INR</button><button type="button" data-cur="GBP" aria-pressed="false">£ GBP</button><button type="button" data-cur="USD" aria-pressed="true">$ USD</button></div>
+    </div>
+    <p class="offer" data-cur-only="INR" hidden><b>Launch offer:</b> pay for 12 months of your monthly plan up front and pay for only 10.</p>
+    <div class="prices"><div class="price">
+          <span class="lbl">Get found and get enquiries</span><h3>Starter</h3>
+          <div class="amt"><b data-price="starter_setup">$349</b><span>one-time setup</span></div>
+          <div class="amt2">+ <b data-price="starter_monthly">$29</b> / month</div>
+          <ul><li>A one-page website in your brand, built for phones first</li><li>Your services and prices, photos, gallery and Google reviews</li><li>Opening hours, map, address and a tap-to-call button</li><li>“Book on WhatsApp” button that opens a chat with the service already filled in</li><li>Connected to your own domain, with SSL</li><li>Basic Google setup so people can find you</li></ul>
+          <div class="care"><b>Monthly plan includes</b><ul><li>Hosting and security</li><li>Small text and price changes</li><li>Email and WhatsApp support</li></ul></div>
+          <a href="#contact" class="btn btn-line" data-plan="Starter">Choose Starter</a>
+        </div><div class="price main"><span class="pop">Most popular</span>
+          <span class="lbl">Clients book themselves, 24x7</span><h3>Booking</h3>
+          <div class="amt"><b data-price="booking_setup">$699</b><span>one-time setup</span></div>
+          <div class="amt2">+ <b data-price="booking_monthly">$59</b> / month</div>
+          <ul><li>Everything in Starter</li><li>Online booking: clients pick a service, add-ons, a date and a free time slot</li><li>Live availability, so two people can never book the same slot</li><li>Up to 5 staff, and clients can choose who they want</li><li>Owner dashboard on your phone: calendar, services, prices, staff and holidays</li><li>Email confirmation to the client, with a link to reschedule or cancel</li><li>Instant email alert to you for every new, moved or cancelled booking</li><li>Option to approve certain bookings before they are confirmed</li></ul>
+          <div class="care"><b>Monthly plan includes</b><ul><li>Everything in the Starter plan</li><li>Booking system kept running and updated</li><li>Help with dashboard changes</li></ul></div>
+          <a href="#contact" class="btn btn-ink" data-plan="Booking">Choose Booking</a>
+        </div><div class="price">
+          <span class="lbl">Fewer no-shows, more repeat clients</span><h3>Pro</h3>
+          <div class="amt"><b data-price="pro_setup">$1,199</b><span>one-time setup</span></div>
+          <div class="amt2">+ <b data-price="pro_monthly">$99</b> / month</div>
+          <ul><li>Everything in Booking</li><li>Online deposits or full payment when booking (Stripe), so no-shows cost you nothing</li><li>Unlimited staff</li><li>WhatsApp confirmations and reminders the day before and on the morning of the visit*</li><li>Book, reschedule or cancel over WhatsApp chat*</li><li>Automatic review request after each visit</li><li>Offers and combo packages, bookable in one tap</li><li>Product shop or courses page if you need one</li></ul>
+          <div class="care"><b>Monthly plan includes</b><ul><li>Everything in the Booking plan</li><li>Monthly updates: new offers, banners and photos</li><li>Priority support</li></ul></div>
+          <a href="#contact" class="btn btn-line" data-plan="Pro">Choose Pro</a>
+        </div></div>
+    <p class="price-note">*WhatsApp messages run through your own WhatsApp Business account; Meta's small per-message fees are paid directly to Meta. Extra pages or custom features are quoted on the call, and you always get a fixed quote before we start.</p>
+    <!-- PRICING:END -->
   </div>
 </section>
 
@@ -660,23 +738,6 @@
   </div>
 </section>
 
-<section id="process">
-  <div class="wrap">
-    <div class="head">
-      <h2>The same six steps on every project.</h2>
-      <p>You always know which stage we are in, what you will see next and when.</p>
-    </div>
-    <ol class="steps">
-      <li><h3>Plan</h3><p>We map what you're building, who it's for and the real problem, before a single screen is drawn.</p></li>
-      <li><h3>Design</h3><p>Wireframes to clickable prototypes, validated with you before anything gets built.</p></li>
-      <li><h3>Develop</h3><p>Clean, scalable engineering across mobile, backend and cloud, in short iterations.</p></li>
-      <li><h3>Test</h3><p>QA across devices and edge cases, so what ships works for real users.</p></li>
-      <li><h3>Deploy</h3><p>Store submission and release management on the App Store and Google Play.</p></li>
-      <li><h3>Review</h3><p>Monitoring, feedback and iteration. Then the cycle starts again for the next release.</p></li>
-    </ol>
-  </div>
-</section>
-
 <section id="about">
   <div class="wrap">
     <div class="head">
@@ -712,6 +773,21 @@
   </div>
 </section>
 
+<section id="faq">
+  <div class="wrap">
+    <div class="head"><h2>Questions clients ask us.</h2><p>Still unsure? Message us on WhatsApp or email and you'll hear back from one of the two leads.</p></div>
+    <div class="faq">
+      <details><summary>Is it built with AI?</summary><p>AI helps us design, write code and test faster, which is how we keep timelines short and prices fair. Every screen is still planned, reviewed and tested by our two senior leads before it goes live, and booking websites run on our own booking engine that already takes real bookings.</p></details>
+      <details><summary>What do you build?</summary><p>Two things. Booking websites for local businesses such as salons, clinics, restaurants and sports turfs. And mobile apps, web apps and MVPs for founders and companies, from design to App Store and Google Play release.</p></details>
+      <details><summary>How long does it take?</summary><p>Most booking websites go live in about two to three weeks once we have your services, prices and photos. A defined-scope app MVP takes about 20 days. You see and approve the design before we build.</p></details>
+      <details><summary>Who will I work with?</summary><p>Directly with Vineet (engineering) and Pragyesh (design and QA). There is no sales team and no hand-off to another agency.</p></details>
+      <details><summary>Do I own the website and the domain?</summary><p>Your domain stays in your business's name. If you already have one, we connect it. Your content, photos and booking data are yours.</p></details>
+      <details><summary>What does the monthly plan cover?</summary><p>Hosting, security, keeping the booking system running and updated, small changes and support. Pro plans also get monthly updates such as new offers and banners.</p></details>
+      <details><summary>Where are you based, and who do you work with?</summary><p>We are based in India and work with clients across India, the US, the UK and Europe. Prices on this site are shown in your local currency.</p></details>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="contact">
@@ -723,14 +799,16 @@
           <li>Design and development under one roof</li>
           <li>Clear timelines, no surprises</li>
         </ul>
-        <p style="color:rgba(255,255,255,.72)">Prefer email? <a class="mail" href="mailto:contact@pixorik.com">contact@pixorik.com</a></p>
+        <div class="reach"><a class="btn btn-wa" data-wa data-wa-text="Hi Pixorik, I would like to talk about a project." hidden>Chat on WhatsApp</a><p style="color:rgba(255,255,255,.72)">Prefer email? <a class="mail" href="mailto:contact@pixorik.com">contact@pixorik.com</a></p></div>
       </div>
-      <form id="projectForm" novalidate>
+      <form id="projectForm" novalidate data-wired="1">
         <div class="form-fields">
         <!-- Web3Forms: paste your access key from web3forms.com in the value below -->
         <input type="hidden" name="access_key" value="8918f144-dcab-4cf5-a851-1bbaf1717746">
         <input type="hidden" name="subject" value="New project enquiry — Pixorik">
         <input type="hidden" name="from_name" value="Pixorik website">
+        <input type="hidden" name="currency" value="USD">
+        <input type="hidden" name="plan" value="">
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
         <div class="row2">
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name" placeholder="Your name"></div>
@@ -749,7 +827,7 @@
         </div>
         <div class="row2">
           <div class="field"><label for="f-budget">Budget <span class="opt">(optional)</span></label>
-            <select id="f-budget" name="budget"><option value="">Select a range</option><option>Under $5k</option><option>$5k – $15k</option><option>$15k – $50k</option><option>$50k+</option><option>Not sure yet</option></select></div>
+            <select id="f-budget" name="budget" data-budget><option value="">Select a range</option><option>Under $500</option><option>$500 – $1,000</option><option>$1,000 – $2,000</option><option>$2,000+</option><option>Not sure yet</option></select></div>
           <div class="field"><label for="f-time">Timeline <span class="opt">(optional)</span></label>
             <select id="f-time" name="timeline"><option value="">Select a timeline</option><option>As soon as possible</option><option>1 – 3 months</option><option>3 – 6 months</option><option>Just exploring</option></select></div>
         </div>
@@ -768,7 +846,10 @@
   <div class="wrap foot">
     <a href="#top" class="brand" style="font-size:19px"><img src="assets/brand/pixorik-logo.svg" alt="" style="height:26px">Pixorik</a>
     <div>© 2026 Pixorik. Apps and booking websites.</div>
-    <div style="display:flex;gap:20px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/vineet-patidar-41941713/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:contact@pixorik.com">contact@pixorik.com</a></div>
+    <div class="foot-cols">
+      <div><b>Booking websites</b><a href="salon-booking-website/">Salons</a><a href="hair-salon-deposit-booking/">Hair salons with deposits</a><a href="dental-clinic-website/">Dental clinics</a><a href="skin-clinic-website/">Skin clinics</a><a href="restaurant-website/">Restaurants and lounges</a><a href="turf-booking-website/">Turfs and sports venues</a></div>
+      <div><b>Pixorik</b><a href="#work">Apps we've built</a><a href="#mvp">20-day MVP</a><a href="privacy/">Privacy</a><a href="https://www.linkedin.com/in/vineet-patidar-41941713/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:contact@pixorik.com">contact@pixorik.com</a></div>
+    </div>
   </div>
 </footer>
 
@@ -852,7 +933,7 @@
   // scroll reveal
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-    document.querySelectorAll('.head,.feat-head,.feat,.prod,.springboard,.case,.svc > div,.steps li,.person,.proof,.contact,.trust').forEach(el=>{el.classList.add('rv');io.observe(el)});
+    document.querySelectorAll('.head,.feat-head,.feat,.prod,.springboard,.case,.svc > div,.steps li,.person,.proof,.contact,.trust,.price').forEach(el=>{el.classList.add('rv');io.observe(el)});
   }
 
   // contact form (Web3Forms)
@@ -878,5 +959,7 @@
     sendBtn.disabled=false;sendBtn.textContent='Send project details';
   });
 </script>
+<script src="assets/site-config.js"></script>
+<script src="assets/campaign.js"></script>
 </body>
 </html>
