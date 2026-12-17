@@ -346,6 +346,44 @@
   .hero h1 .acc{color:var(--cobalt)}
   @media(max-width:600px){.hero-cta{flex-direction:column;width:100%}.hero-cta .btn{width:100%;padding:17px 24px}}
   @media(max-width:600px){.hero{padding-top:24px}.eyebrow{margin-bottom:20px}}
+
+  /* ---------- PRODUCTS: ready-made portals, filtered by use case ---------- */
+  #products{padding-top:64px;padding-bottom:56px}
+  .ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .ptab{font:inherit;font-size:14.5px;font-weight:600;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+  .ptab:hover{border-color:var(--ink)}
+  .ptab[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  @media(max-width:600px){.ptabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 22px;padding:0 16px 6px;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}}
+  .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media(max-width:1040px){.prods{grid-template-columns:1fr 1fr}}
+  @media(max-width:680px){.prods{grid-template-columns:1fr}}
+  .prod{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .25s}
+  .prod:hover{box-shadow:0 24px 50px -24px rgba(10,15,47,.35)}
+  .prod[hidden]{display:none}
+  .p-shot{display:block;text-decoration:none;background:linear-gradient(180deg,#E7ECF6,#F3F5F8);padding:18px 18px 0}
+  .p-win{border-radius:12px 12px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0;background:#fff;box-shadow:0 18px 30px -22px rgba(10,15,47,.5)}
+  .p-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--white);border-bottom:1px solid var(--line)}
+  .p-bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .p-bar span{margin-left:6px;flex:1;min-width:0;font-size:11.5px;color:var(--muted);background:var(--paper);border-radius:999px;padding:2px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .p-win img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .4s}
+  .p-shot:hover .p-win img{transform:scale(1.03)}
+  .p-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .p-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--paper);color:var(--muted)}
+  .p-tag.live{background:#E3F4EC;color:#11603C}
+  .p-body h3{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  .p-kind{color:var(--cobalt);font-weight:600;font-size:14.5px;margin-top:-8px}
+  .p-body p{color:var(--muted);font-size:15.5px}
+  .p-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .p-chips span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+  .p-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .p-actions .btn{padding:11px 18px;font-size:14.5px}
+  .prod-cta{grid-column:1/-1;background:var(--ink);color:#fff;border-color:var(--ink);justify-content:center;padding:40px 44px;gap:12px}
+  .prod-cta p{max-width:36em}
+  @media(max-width:680px){.prod-cta{padding:32px 24px}}
+  .prod-cta h3{font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+  .prod-cta p{color:rgba(255,255,255,.72);font-size:16px}
+  .prod-cta .btn{align-self:flex-start;background:var(--sky);color:var(--ink);margin-top:6px}
+  .prod-cta .btn:hover{background:#fff}
 </style>
 </head>
 <body>
@@ -354,14 +392,14 @@
   <div class="wrap nav-in">
     <a href="#top" class="brand"><img src="assets/brand/pixorik-logo.svg" alt="">Pixorik</a>
     <div class="nav-links">
-      <a href="#work">Work</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a>
+      <a href="#work">Work</a><a href="#products">Products</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a>
     </div>
     <div class="nav-right">
       <a href="#contact" class="btn btn-ink btn-sm">Start a project</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileLinks"><span></span></button>
     </div>
   </div>
-  <div class="mobile-links" id="mobileLinks"><a href="#work">Work</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="mobile-links" id="mobileLinks"><a href="#work">Work</a><a href="#products">Products</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -464,6 +502,102 @@
         <img src="assets/ux/ux-2.webp" alt="Travel app onboarding and wallet screens" loading="lazy">
         <figcaption class="case-cap"><h3>Onboarding and wallet</h3><p>Onboarding, secure MPIN, offline states and full ticket management.</p></figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ready-made portals for your business.</h2>
+      <p>Booking, reservation and slot websites we have already built and put live. Pick the one closest to your business and we set it up under your brand, on your own domain.</p>
+    </div>
+    <div class="ptabs" role="group" aria-label="Filter products by use case">
+      <button class="ptab" type="button" data-f="all" aria-pressed="true">All use cases</button>
+      <button class="ptab" type="button" data-f="restaurant" aria-pressed="false">Restaurants and lounges</button>
+      <button class="ptab" type="button" data-f="salon" aria-pressed="false">Salons</button>
+      <button class="ptab" type="button" data-f="dental" aria-pressed="false">Dental clinics</button>
+      <button class="ptab" type="button" data-f="skin" aria-pressed="false">Skin clinics</button>
+      <button class="ptab" type="button" data-f="turf" aria-pressed="false">Sports turfs</button>
+    </div>
+    <div class="prods" id="prods">
+      <article class="prod" data-use="restaurant">
+        <a class="p-shot" href="https://theconceptheadquarters.in/" target="_blank" rel="noopener" aria-label="Open The Concept Headquarters live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>theconceptheadquarters.in</span></div><img src="assets/portals/tch.webp" alt="The Concept Headquarters home page with a turning table of dishes" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag live">Live client</span>
+          <h3>The Concept Headquarters</h3><div class="p-kind">Restaurant and lounge portal · Lucknow</div>
+          <p>A rooftop lounge site with a turning-table menu showcase, table reservations and party bookings for birthdays and celebrations.</p>
+          <div class="p-chips"><span>Menu showcase</span><span>Table reservations</span><span>Party bookings</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://theconceptheadquarters.in/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
+        </div>
+      </article>
+      <article class="prod" data-use="salon">
+        <a class="p-shot" href="https://bloom-makeovers.web.app/" target="_blank" rel="noopener" aria-label="Open Bloom Makeovers live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>bloom-makeovers.web.app</span></div><img src="assets/portals/bloom.webp" alt="Bloom Makeovers home page with booking buttons" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag live">Live client</span>
+          <h3>Bloom Makeovers</h3><div class="p-kind">Salon booking portal · Lucknow</div>
+          <p>Clients pick a service and a time online and pay at the salon. Combo offers, Google reviews, an Instagram gallery and a dashboard for the owner.</p>
+          <div class="p-chips"><span>Online booking</span><span>WhatsApp</span><span>Email confirmations</span><span>Owner dashboard</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://bloom-makeovers.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
+        </div>
+      </article>
+      <article class="prod" data-use="salon">
+        <a class="p-shot" href="https://pixorik-booking.web.app/?site=coal-and-curls" target="_blank" rel="noopener" aria-label="Open Coal and Curls live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>pixorik-booking.web.app</span></div><img src="assets/portals/coal.webp" alt="Coal and Curls home page with book an appointment button" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag">Demo</span>
+          <h3>Coal and Curls</h3><div class="p-kind">Hair salon booking portal · London</div>
+          <p>Booking with a deposit that holds the chair and comes off the total, plus a shop for hair and care and a courses page.</p>
+          <div class="p-chips"><span>Deposit booking</span><span>Stripe</span><span>Shop</span><span>Courses</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://pixorik-booking.web.app/?site=coal-and-curls" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
+        </div>
+      </article>
+      <article class="prod" data-use="dental">
+        <a class="p-shot" href="https://molara-booking.web.app/" target="_blank" rel="noopener" aria-label="Open Molara Dental Care live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>molara-booking.web.app</span></div><img src="assets/portals/molara.webp" alt="Molara Dental Care home page with book a visit button" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag">Demo</span>
+          <h3>Molara Dental Care</h3><div class="p-kind">Dental clinic booking portal · Austin</div>
+          <p>Patients pick a visit and a time, hold it with a small deposit and get a reminder. Every service shows its price and how long it takes.</p>
+          <div class="p-chips"><span>Deposit booking</span><span>Reminders</span><span>Team profiles</span><span>Shop</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://molara-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
+        </div>
+      </article>
+      <article class="prod" data-use="skin">
+        <a class="p-shot" href="https://dermelle-booking.web.app/" target="_blank" rel="noopener" aria-label="Open Dermelle Skin Clinic live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>dermelle-booking.web.app</span></div><img src="assets/portals/dermelle.webp" alt="Dermelle Skin Clinic home page with book an appointment button" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag">Demo</span>
+          <h3>Dermelle Skin Clinic</h3><div class="p-kind">Skin clinic booking portal · Miami</div>
+          <p>Clients choose a treatment and a specialist, leave a deposit and the room is held. Includes a skincare shop and a results page.</p>
+          <div class="p-chips"><span>Treatment booking</span><span>Specialists</span><span>Deposits</span><span>Skincare shop</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://dermelle-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
+        </div>
+      </article>
+      <article class="prod" data-use="turf">
+        <a class="p-shot" href="https://dynamic-sports-hub.web.app/" target="_blank" rel="noopener" aria-label="Open Dynamic Sports Hub live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>dynamic-sports-hub.web.app</span></div><img src="assets/portals/dsh.webp" alt="Dynamic Sports Hub home page with book a slot button" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag live">Live client</span>
+          <h3>Dynamic Sports Hub</h3><div class="p-kind">Turf slot booking portal · Sitapur</div>
+          <p>A box cricket turf where players pick a date and hourly slots and book online. Shows live availability, peak and off-peak rates, turf rules and photos.</p>
+          <div class="p-chips"><span>Slot booking</span><span>Live availability</span><span>Peak rates</span><span>Owner login</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://dynamic-sports-hub.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
+        </div>
+      </article>
+      <article class="prod prod-cta">
+        <h3>Don't see your kind of business?</h3>
+        <p>Gyms, spas, studios, clinics: the same booking engine fits most businesses that run on appointments or slots.</p>
+        <a class="btn p-get" href="#contact">Tell us what you need</a>
+      </article>
     </div>
   </div>
 </section>
@@ -596,6 +730,7 @@
             <option>Mobile app (iOS / Android)</option>
             <option>SaaS / dashboard</option>
             <option>App redesign / UI-UX</option>
+            <option>Booking or ordering portal for my business</option>
             <option>Full product (design + development)</option>
             <option>Something else</option>
           </select>
@@ -681,6 +816,14 @@
   sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
   sheet.addEventListener('close',()=>{if(!location.hash||location.hash!=='#contact')lastBtn&&lastBtn.focus()});
 
+  // products: use-case tabs
+  const ptabs=document.querySelectorAll('.ptab'),prods=document.querySelectorAll('.prod[data-use]');
+  ptabs.forEach(t=>t.addEventListener('click',()=>{
+    ptabs.forEach(x=>x.setAttribute('aria-pressed',x===t));
+    prods.forEach(p=>{p.hidden=t.dataset.f!=='all'&&p.dataset.use!==t.dataset.f});
+  }));
+  document.querySelectorAll('.p-get').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById('f-type');if(t)t.value='Booking or ordering portal for my business'}));
+
   // nav border on scroll
   const nav=document.getElementById('nav');
   addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
@@ -697,7 +840,7 @@
   // scroll reveal
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-    document.querySelectorAll('.head,.feat-head,.feat,.springboard,.case,.svc > div,.steps li,.person,.proof,.contact,.trust').forEach(el=>{el.classList.add('rv');io.observe(el)});
+    document.querySelectorAll('.head,.feat-head,.feat,.prod,.springboard,.case,.svc > div,.steps li,.person,.proof,.contact,.trust').forEach(el=>{el.classList.add('rv');io.observe(el)});
   }
 
   // contact form (Web3Forms)
