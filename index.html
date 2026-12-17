@@ -377,7 +377,9 @@
   .p-chips span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
   .p-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
   .p-actions .btn{padding:11px 18px;font-size:14.5px}
-  .prod-cta{background:var(--ink);color:#fff;border-color:var(--ink);justify-content:center;padding:36px 30px;gap:14px}
+  .prod-cta{grid-column:1/-1;background:var(--ink);color:#fff;border-color:var(--ink);justify-content:center;padding:40px 44px;gap:12px}
+  .prod-cta p{max-width:36em}
+  @media(max-width:680px){.prod-cta{padding:32px 24px}}
   .prod-cta h3{font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
   .prod-cta p{color:rgba(255,255,255,.72);font-size:16px}
   .prod-cta .btn{align-self:flex-start;background:var(--sky);color:var(--ink);margin-top:6px}
@@ -508,7 +510,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Ready-made portals for your business.</h2>
-      <p>Booking and reservation websites we have already built and put live. Pick the one closest to your business and we set it up under your brand, on your own domain.</p>
+      <p>Booking, reservation and slot websites we have already built and put live. Pick the one closest to your business and we set it up under your brand, on your own domain.</p>
     </div>
     <div class="ptabs" role="group" aria-label="Filter products by use case">
       <button class="ptab" type="button" data-f="all" aria-pressed="true">All use cases</button>
@@ -516,6 +518,7 @@
       <button class="ptab" type="button" data-f="salon" aria-pressed="false">Salons</button>
       <button class="ptab" type="button" data-f="dental" aria-pressed="false">Dental clinics</button>
       <button class="ptab" type="button" data-f="skin" aria-pressed="false">Skin clinics</button>
+      <button class="ptab" type="button" data-f="turf" aria-pressed="false">Sports turfs</button>
     </div>
     <div class="prods" id="prods">
       <article class="prod" data-use="restaurant">
@@ -578,9 +581,21 @@
           <div class="p-actions"><a class="btn btn-ink" href="https://dermelle-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
         </div>
       </article>
+      <article class="prod" data-use="turf">
+        <a class="p-shot" href="https://dynamic-sports-hub.web.app/" target="_blank" rel="noopener" aria-label="Open Dynamic Sports Hub live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>dynamic-sports-hub.web.app</span></div><img src="assets/portals/dsh.webp" alt="Dynamic Sports Hub home page with book a slot button" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag live">Live client</span>
+          <h3>Dynamic Sports Hub</h3><div class="p-kind">Turf slot booking portal · Sitapur</div>
+          <p>A box cricket turf where players pick a date and hourly slots and book online. Shows live availability, peak and off-peak rates, turf rules and photos.</p>
+          <div class="p-chips"><span>Slot booking</span><span>Live availability</span><span>Peak rates</span><span>Owner login</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://dynamic-sports-hub.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
+        </div>
+      </article>
       <article class="prod prod-cta">
         <h3>Don't see your kind of business?</h3>
-        <p>Gyms, spas, turfs, clinics: the same booking engine fits most appointment-based businesses.</p>
+        <p>Gyms, spas, studios, clinics: the same booking engine fits most businesses that run on appointments or slots.</p>
         <a class="btn p-get" href="#contact">Tell us what you need</a>
       </article>
     </div>
