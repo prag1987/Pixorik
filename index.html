@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pixorik — Mobile app design & development studio</title>
-<meta name="description" content="Pixorik designs, tests and builds mobile apps with AI-assisted delivery. Your live MVP in 20 days. 21+ years of experience, 30+ apps live on the App Store and Google Play.">
+<title>Pixorik — Apps and booking websites, designed and built end to end</title>
+<meta name="description" content="Pixorik designs, builds and launches mobile apps and booking websites with AI-assisted delivery. Your live MVP in 20 days. 21+ years of experience, 30+ apps live on the App Store and Google Play.">
 <meta name="theme-color" content="#0A0F2F">
 <link rel="canonical" href="https://pixorik.com/">
 <meta property="og:type" content="website">
@@ -348,7 +348,14 @@
   @media(max-width:600px){.hero{padding-top:24px}.eyebrow{margin-bottom:20px}}
 
   /* ---------- PRODUCTS: ready-made portals, filtered by use case ---------- */
-  #products{padding-top:64px;padding-bottom:56px}
+  #products{padding-top:72px;padding-bottom:40px}
+  #products + #work{padding-top:64px}
+  .p-how{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+  .p-how li{padding:24px 28px 4px 0}
+  .p-how li + li{padding-left:28px;border-left:1px solid var(--line)}
+  .p-how b{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
+  .p-how span{color:var(--muted);font-size:15.5px}
+  @media(max-width:820px){.p-how{grid-template-columns:1fr}.p-how li,.p-how li + li{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}}
   .ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
   .ptab{font:inherit;font-size:14.5px;font-weight:600;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
   .ptab:hover{border-color:var(--ink)}
@@ -392,14 +399,14 @@
   <div class="wrap nav-in">
     <a href="#top" class="brand"><img src="assets/brand/pixorik-logo.svg" alt="">Pixorik</a>
     <div class="nav-links">
-      <a href="#work">Work</a><a href="#products">Products</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a>
+      <a href="#products">Booking sites</a><a href="#work">Apps</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a>
     </div>
     <div class="nav-right">
       <a href="#contact" class="btn btn-ink btn-sm">Start a project</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileLinks"><span></span></button>
     </div>
   </div>
-  <div class="mobile-links" id="mobileLinks"><a href="#work">Work</a><a href="#products">Products</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="mobile-links" id="mobileLinks"><a href="#products">Booking sites</a><a href="#work">Apps</a><a href="#services">Services</a><a href="#mvp">20-day MVP</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div>
 </nav>
 
 <header class="hero" id="top">
@@ -407,10 +414,10 @@
     <div class="eyebrow"><i></i>Design, development and testing, end to end</div>
     <h1>AI-assisted. Your MVP live in <span class="acc">20 days.</span></h1>
     <div class="hero-row">
-      <p class="hero-lead">We take your idea from the first wireframe to a live app, end to end. AI&#8209;assisted workflows keep it fast, and senior designers and engineers review every step. <strong>21+ years of experience, 30+ apps live</strong>, for clients across the US, UK and beyond.</p>
+      <p class="hero-lead">We design, build and launch mobile apps and booking websites, from the first wireframe to live. AI&#8209;assisted workflows keep it fast, and senior designers and engineers review every step. <strong>21+ years of experience, 30+ apps live</strong>, for clients across the US, UK and beyond.</p>
       <div class="hero-cta">
         <a href="#contact" class="btn btn-ink">Start your MVP</a>
-        <a href="#mvp" class="btn btn-line">See the 20-day plan</a>
+        <a href="#products" class="btn btn-line">See live work</a>
       </div>
     </div>
   </div>
@@ -428,11 +435,112 @@
   </div>
 </div>
 
+<section id="products">
+  <div class="wrap">
+    <div class="head">
+      <h2>Your customers book online. You run the business.</h2>
+      <p>We design and build booking websites for salons, clinics, restaurants and sports venues. Each one is built around your services, your prices and your brand. These are live, so open one and try booking.</p>
+    </div>
+    <div class="ptabs" role="group" aria-label="Filter products by use case">
+      <button class="ptab" type="button" data-f="all" aria-pressed="true">All use cases</button>
+      <button class="ptab" type="button" data-f="restaurant" aria-pressed="false">Restaurants and lounges</button>
+      <button class="ptab" type="button" data-f="salon" aria-pressed="false">Salons</button>
+      <button class="ptab" type="button" data-f="dental" aria-pressed="false">Dental clinics</button>
+      <button class="ptab" type="button" data-f="skin" aria-pressed="false">Skin clinics</button>
+      <button class="ptab" type="button" data-f="turf" aria-pressed="false">Sports turfs</button>
+    </div>
+    <div class="prods" id="prods">
+      <article class="prod" data-use="restaurant">
+        <a class="p-shot" href="https://theconceptheadquarters.in/" target="_blank" rel="noopener" aria-label="Open The Concept Headquarters live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>theconceptheadquarters.in</span></div><img src="assets/portals/tch.webp" alt="The Concept Headquarters home page with a turning table of dishes" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag live">Live client</span>
+          <h3>The Concept Headquarters</h3><div class="p-kind">Restaurant and lounge website · Lucknow</div>
+          <p>A rooftop lounge site with a turning-table menu showcase, table reservations and party bookings for birthdays and celebrations.</p>
+          <div class="p-chips"><span>Menu showcase</span><span>Table reservations</span><span>Party bookings</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://theconceptheadquarters.in/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+        </div>
+      </article>
+      <article class="prod" data-use="salon">
+        <a class="p-shot" href="https://bloom-makeovers.web.app/" target="_blank" rel="noopener" aria-label="Open Bloom Makeovers live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>bloom-makeovers.web.app</span></div><img src="assets/portals/bloom.webp" alt="Bloom Makeovers home page with booking buttons" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag live">Live client</span>
+          <h3>Bloom Makeovers</h3><div class="p-kind">Salon booking website · Lucknow</div>
+          <p>Clients pick a service and a time online and pay at the salon. Combo offers, Google reviews, an Instagram gallery and a dashboard for the owner.</p>
+          <div class="p-chips"><span>Online booking</span><span>WhatsApp</span><span>Email confirmations</span><span>Owner dashboard</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://bloom-makeovers.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+        </div>
+      </article>
+      <article class="prod" data-use="salon">
+        <a class="p-shot" href="https://pixorik-booking.web.app/?site=coal-and-curls" target="_blank" rel="noopener" aria-label="Open Coal and Curls live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>pixorik-booking.web.app</span></div><img src="assets/portals/coal.webp" alt="Coal and Curls home page with book an appointment button" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag">Demo build</span>
+          <h3>Coal and Curls</h3><div class="p-kind">Hair salon booking website · London</div>
+          <p>Booking with a deposit that holds the chair and comes off the total, plus a shop for hair and care and a courses page.</p>
+          <div class="p-chips"><span>Deposit booking</span><span>Stripe</span><span>Shop</span><span>Courses</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://pixorik-booking.web.app/?site=coal-and-curls" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+        </div>
+      </article>
+      <article class="prod" data-use="dental">
+        <a class="p-shot" href="https://molara-booking.web.app/" target="_blank" rel="noopener" aria-label="Open Molara Dental Care live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>molara-booking.web.app</span></div><img src="assets/portals/molara.webp" alt="Molara Dental Care home page with book a visit button" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag">Demo build</span>
+          <h3>Molara Dental Care</h3><div class="p-kind">Dental clinic booking website · Austin</div>
+          <p>Patients pick a visit and a time, hold it with a small deposit and get a reminder. Every service shows its price and how long it takes.</p>
+          <div class="p-chips"><span>Deposit booking</span><span>Reminders</span><span>Team profiles</span><span>Shop</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://molara-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+        </div>
+      </article>
+      <article class="prod" data-use="skin">
+        <a class="p-shot" href="https://dermelle-booking.web.app/" target="_blank" rel="noopener" aria-label="Open Dermelle Skin Clinic live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>dermelle-booking.web.app</span></div><img src="assets/portals/dermelle.webp" alt="Dermelle Skin Clinic home page with book an appointment button" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag">Demo build</span>
+          <h3>Dermelle Skin Clinic</h3><div class="p-kind">Skin clinic booking website · Miami</div>
+          <p>Clients choose a treatment and a specialist, leave a deposit and the room is held. Includes a skincare shop and a results page.</p>
+          <div class="p-chips"><span>Treatment booking</span><span>Specialists</span><span>Deposits</span><span>Skincare shop</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://dermelle-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+        </div>
+      </article>
+      <article class="prod" data-use="turf">
+        <a class="p-shot" href="https://dynamic-sports-hub.web.app/" target="_blank" rel="noopener" aria-label="Open Dynamic Sports Hub live site">
+          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>dynamic-sports-hub.web.app</span></div><img src="assets/portals/dsh.webp" alt="Dynamic Sports Hub home page with book a slot button" loading="lazy"></div>
+        </a>
+        <div class="p-body">
+          <span class="p-tag live">Live client</span>
+          <h3>Dynamic Sports Hub</h3><div class="p-kind">Turf slot booking website · Sitapur</div>
+          <p>A box cricket turf where players pick a date and hourly slots and book online. Shows live availability, peak and off-peak rates, turf rules and photos.</p>
+          <div class="p-chips"><span>Slot booking</span><span>Live availability</span><span>Peak rates</span><span>Owner login</span></div>
+          <div class="p-actions"><a class="btn btn-ink" href="https://dynamic-sports-hub.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Build one for my business</a></div>
+        </div>
+      </article>
+      <article class="prod prod-cta">
+        <h3>Run a different kind of business?</h3>
+        <p>If your customers book a time, a table or a slot, we can build it. Tell us how you take bookings today.</p>
+        <a class="btn p-get" href="#contact">Tell us how you work</a>
+      </article>
+    </div>
+    <ol class="p-how">
+      <li><b>1. We learn how you work</b><span>Your services, prices, opening hours and how you take bookings today.</span></li>
+      <li><b>2. We design it in your brand</b><span>Your photos, colours and wording. You approve it before it goes live.</span></li>
+      <li><b>3. It goes live on your domain</b><span>Customers book from their phone, and you manage bookings from your own dashboard.</span></li>
+    </ol>
+  </div>
+</section>
+
 <section id="work">
   <div class="wrap">
     <div class="head">
       <h2>Real products, live in the stores.</h2>
-      <p>Consumer apps, marketplaces, healthcare, sports and public-sector platforms, designed and engineered end to end by our team.</p>
+      <p>Consumer apps, marketplaces, healthcare and public-sector platforms. Every one has a store link, so you can download it and check our work yourself.</p>
     </div>
 
     <div class="feat-head"><h3>Featured work</h3><span>Four products we designed, built and shipped</span></div>
@@ -506,102 +614,6 @@
   </div>
 </section>
 
-<section id="products">
-  <div class="wrap">
-    <div class="head">
-      <h2>Ready-made portals for your business.</h2>
-      <p>Booking, reservation and slot websites we have already built and put live. Pick the one closest to your business and we set it up under your brand, on your own domain.</p>
-    </div>
-    <div class="ptabs" role="group" aria-label="Filter products by use case">
-      <button class="ptab" type="button" data-f="all" aria-pressed="true">All use cases</button>
-      <button class="ptab" type="button" data-f="restaurant" aria-pressed="false">Restaurants and lounges</button>
-      <button class="ptab" type="button" data-f="salon" aria-pressed="false">Salons</button>
-      <button class="ptab" type="button" data-f="dental" aria-pressed="false">Dental clinics</button>
-      <button class="ptab" type="button" data-f="skin" aria-pressed="false">Skin clinics</button>
-      <button class="ptab" type="button" data-f="turf" aria-pressed="false">Sports turfs</button>
-    </div>
-    <div class="prods" id="prods">
-      <article class="prod" data-use="restaurant">
-        <a class="p-shot" href="https://theconceptheadquarters.in/" target="_blank" rel="noopener" aria-label="Open The Concept Headquarters live site">
-          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>theconceptheadquarters.in</span></div><img src="assets/portals/tch.webp" alt="The Concept Headquarters home page with a turning table of dishes" loading="lazy"></div>
-        </a>
-        <div class="p-body">
-          <span class="p-tag live">Live client</span>
-          <h3>The Concept Headquarters</h3><div class="p-kind">Restaurant and lounge portal · Lucknow</div>
-          <p>A rooftop lounge site with a turning-table menu showcase, table reservations and party bookings for birthdays and celebrations.</p>
-          <div class="p-chips"><span>Menu showcase</span><span>Table reservations</span><span>Party bookings</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://theconceptheadquarters.in/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
-        </div>
-      </article>
-      <article class="prod" data-use="salon">
-        <a class="p-shot" href="https://bloom-makeovers.web.app/" target="_blank" rel="noopener" aria-label="Open Bloom Makeovers live site">
-          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>bloom-makeovers.web.app</span></div><img src="assets/portals/bloom.webp" alt="Bloom Makeovers home page with booking buttons" loading="lazy"></div>
-        </a>
-        <div class="p-body">
-          <span class="p-tag live">Live client</span>
-          <h3>Bloom Makeovers</h3><div class="p-kind">Salon booking portal · Lucknow</div>
-          <p>Clients pick a service and a time online and pay at the salon. Combo offers, Google reviews, an Instagram gallery and a dashboard for the owner.</p>
-          <div class="p-chips"><span>Online booking</span><span>WhatsApp</span><span>Email confirmations</span><span>Owner dashboard</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://bloom-makeovers.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
-        </div>
-      </article>
-      <article class="prod" data-use="salon">
-        <a class="p-shot" href="https://pixorik-booking.web.app/?site=coal-and-curls" target="_blank" rel="noopener" aria-label="Open Coal and Curls live site">
-          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>pixorik-booking.web.app</span></div><img src="assets/portals/coal.webp" alt="Coal and Curls home page with book an appointment button" loading="lazy"></div>
-        </a>
-        <div class="p-body">
-          <span class="p-tag">Demo</span>
-          <h3>Coal and Curls</h3><div class="p-kind">Hair salon booking portal · London</div>
-          <p>Booking with a deposit that holds the chair and comes off the total, plus a shop for hair and care and a courses page.</p>
-          <div class="p-chips"><span>Deposit booking</span><span>Stripe</span><span>Shop</span><span>Courses</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://pixorik-booking.web.app/?site=coal-and-curls" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
-        </div>
-      </article>
-      <article class="prod" data-use="dental">
-        <a class="p-shot" href="https://molara-booking.web.app/" target="_blank" rel="noopener" aria-label="Open Molara Dental Care live site">
-          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>molara-booking.web.app</span></div><img src="assets/portals/molara.webp" alt="Molara Dental Care home page with book a visit button" loading="lazy"></div>
-        </a>
-        <div class="p-body">
-          <span class="p-tag">Demo</span>
-          <h3>Molara Dental Care</h3><div class="p-kind">Dental clinic booking portal · Austin</div>
-          <p>Patients pick a visit and a time, hold it with a small deposit and get a reminder. Every service shows its price and how long it takes.</p>
-          <div class="p-chips"><span>Deposit booking</span><span>Reminders</span><span>Team profiles</span><span>Shop</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://molara-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
-        </div>
-      </article>
-      <article class="prod" data-use="skin">
-        <a class="p-shot" href="https://dermelle-booking.web.app/" target="_blank" rel="noopener" aria-label="Open Dermelle Skin Clinic live site">
-          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>dermelle-booking.web.app</span></div><img src="assets/portals/dermelle.webp" alt="Dermelle Skin Clinic home page with book an appointment button" loading="lazy"></div>
-        </a>
-        <div class="p-body">
-          <span class="p-tag">Demo</span>
-          <h3>Dermelle Skin Clinic</h3><div class="p-kind">Skin clinic booking portal · Miami</div>
-          <p>Clients choose a treatment and a specialist, leave a deposit and the room is held. Includes a skincare shop and a results page.</p>
-          <div class="p-chips"><span>Treatment booking</span><span>Specialists</span><span>Deposits</span><span>Skincare shop</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://dermelle-booking.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
-        </div>
-      </article>
-      <article class="prod" data-use="turf">
-        <a class="p-shot" href="https://dynamic-sports-hub.web.app/" target="_blank" rel="noopener" aria-label="Open Dynamic Sports Hub live site">
-          <div class="p-win"><div class="p-bar"><i></i><i></i><i></i><span>dynamic-sports-hub.web.app</span></div><img src="assets/portals/dsh.webp" alt="Dynamic Sports Hub home page with book a slot button" loading="lazy"></div>
-        </a>
-        <div class="p-body">
-          <span class="p-tag live">Live client</span>
-          <h3>Dynamic Sports Hub</h3><div class="p-kind">Turf slot booking portal · Sitapur</div>
-          <p>A box cricket turf where players pick a date and hourly slots and book online. Shows live availability, peak and off-peak rates, turf rules and photos.</p>
-          <div class="p-chips"><span>Slot booking</span><span>Live availability</span><span>Peak rates</span><span>Owner login</span></div>
-          <div class="p-actions"><a class="btn btn-ink" href="https://dynamic-sports-hub.web.app/" target="_blank" rel="noopener">View live ↗</a><a class="btn btn-line p-get" href="#contact">Get this for my business</a></div>
-        </div>
-      </article>
-      <article class="prod prod-cta">
-        <h3>Don't see your kind of business?</h3>
-        <p>Gyms, spas, studios, clinics: the same booking engine fits most businesses that run on appointments or slots.</p>
-        <a class="btn p-get" href="#contact">Tell us what you need</a>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section id="services">
   <div class="wrap">
     <div class="head">
@@ -615,9 +627,9 @@
         <div class="tools"><span>Figma</span><span>Prototyping</span><span>Design systems</span></div>
       </div>
       <div>
-        <h3>App development</h3>
-        <p>Native iOS, Android and React Native, backed by Node.js and AWS serverless. Scalable, real-time and production-grade.</p>
-        <div class="tools"><span>iOS</span><span>Android</span><span>React Native</span><span>AWS</span></div>
+        <h3>App and web development</h3>
+        <p>Native iOS, Android and React Native apps on Node.js and AWS serverless, and booking websites with online payments, email and WhatsApp messages.</p>
+        <div class="tools"><span>iOS</span><span>Android</span><span>React Native</span><span>Web</span><span>AWS</span></div>
       </div>
       <div>
         <h3>Testing, launch and support</h3>
@@ -651,8 +663,8 @@
 <section id="process">
   <div class="wrap">
     <div class="head">
-      <h2>A process, not a person.</h2>
-      <p>Every project runs through the same six stages, so quality never depends on who's at the desk that day.</p>
+      <h2>The same six steps on every project.</h2>
+      <p>You always know which stage we are in, what you will see next and when.</p>
     </div>
     <ol class="steps">
       <li><h3>Plan</h3><p>We map what you're building, who it's for and the real problem, before a single screen is drawn.</p></li>
@@ -668,8 +680,8 @@
 <section id="about">
   <div class="wrap">
     <div class="head">
-      <h2>Senior-led. Built to last.</h2>
-      <p>Deep engineering leadership paired with sharp product design. Together we've delivered mobile, web and cloud platforms for clients in sports tech, marketplaces, healthcare, IoT and the public sector.</p>
+      <h2>Two senior leads on every project.</h2>
+      <p>An engineer with 21 years of builds and a designer with 14+ years of design and testing. You talk to the people who do the work, from the first call to launch.</p>
     </div>
     <div class="team">
       <article class="person">
@@ -704,8 +716,8 @@
   <div class="wrap">
     <div class="contact">
       <div>
-        <h2>Have an app in mind?</h2>
-        <p class="sub">Tell us what you're building. We reply within one business day.</p>
+        <h2>Tell us what you want to build.</h2>
+        <p class="sub">An app, a booking website or just an idea. We reply within one business day.</p>
         <ul class="perks">
           <li>Free project consultation</li>
           <li>Design and development under one roof</li>
@@ -730,7 +742,7 @@
             <option>Mobile app (iOS / Android)</option>
             <option>SaaS / dashboard</option>
             <option>App redesign / UI-UX</option>
-            <option>Booking or ordering portal for my business</option>
+            <option>Booking website for my business</option>
             <option>Full product (design + development)</option>
             <option>Something else</option>
           </select>
@@ -746,7 +758,7 @@
         <div class="status" id="formStatus" role="status" aria-live="polite"></div>
         <p class="note">We never share your details.</p>
         </div>
-        <div class="form-done" role="status"><h3>Thanks, we've got it.</h3><p>We'll reply within one business day. In the meantime, have a look at the apps we've shipped.</p><a class="btn btn-line" href="#work">See our apps</a></div>
+        <div class="form-done" role="status"><h3>Thanks, we've got it.</h3><p>We'll reply within one business day. In the meantime, have a look at our live work.</p><a class="btn btn-line" href="#products">See live work</a></div>
       </form>
     </div>
   </div>
@@ -755,7 +767,7 @@
 <footer>
   <div class="wrap foot">
     <a href="#top" class="brand" style="font-size:19px"><img src="assets/brand/pixorik-logo.svg" alt="" style="height:26px">Pixorik</a>
-    <div>© 2026 Pixorik. Mobile app design and development.</div>
+    <div>© 2026 Pixorik. Apps and booking websites.</div>
     <div style="display:flex;gap:20px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/vineet-patidar-41941713/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:contact@pixorik.com">contact@pixorik.com</a></div>
   </div>
 </footer>
@@ -822,7 +834,7 @@
     ptabs.forEach(x=>x.setAttribute('aria-pressed',x===t));
     prods.forEach(p=>{p.hidden=t.dataset.f!=='all'&&p.dataset.use!==t.dataset.f});
   }));
-  document.querySelectorAll('.p-get').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById('f-type');if(t)t.value='Booking or ordering portal for my business'}));
+  document.querySelectorAll('.p-get').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById('f-type');if(t)t.value='Booking website for my business'}));
 
   // nav border on scroll
   const nav=document.getElementById('nav');
