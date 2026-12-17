@@ -51,7 +51,7 @@ CAMPAIGN PAGES, PRICING AND WHATSAPP (Dec 2026)
     That rewrites the six pages and the pricing block on the home page.
   - Prices and the WhatsApp number live in assets/site-config.js.
     Visitors in India see INR, in the UK GBP, everyone else USD (guessed from the
-    time zone, no tracking). Visitors can switch, and a link can force a currency:
+    time zone, no tracking). There is no visible currency switch; a link can force one:
       https://pixorik.com/salon-booking-website/?currency=GBP
   - What each plan (Starter, Booking, Pro) includes: TIERS in tools/build_campaigns.py.
   - Every enquiry email says which page, plan and currency it came from.

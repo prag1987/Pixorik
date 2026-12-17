@@ -5,7 +5,7 @@
    prices:   what a visitor sees, picked by their country:
              India -> INR, United Kingdom -> GBP, everyone else -> USD.
              The country is guessed from the visitor's time zone (no tracking, no external service),
-             a visitor can switch currency themselves, and a link can force one with ?currency=INR|GBP|USD.
+             There is no visible switch. A link can force one with ?currency=INR|GBP|USD (for DMs).
              Keys match data-price="..." in the pages. What each plan includes is in tools/build_campaigns.py (TIERS). */
 window.PIXORIK = {
   whatsapp: "917011851822",

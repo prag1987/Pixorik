@@ -14,16 +14,14 @@
     var guess=function(){
       var q=(new URLSearchParams(location.search).get('currency')||'').toUpperCase();
       if(P[q])return q;
-      try{var s=localStorage.getItem('pixorik-currency');if(P[s])return s}catch(e){}
       var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
       if(/^Asia\/(Kolkata|Calcutta)$/.test(tz))return 'INR';
       if(/^Europe\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)$/.test(tz))return 'GBP';
       return 'USD';
     };
-    var setCur=function(c,save){
+    var setCur=function(c){
       var p=P[c];if(!p)return;
       document.querySelectorAll('[data-price]').forEach(function(el){var v=p[el.getAttribute('data-price')];if(v)el.textContent=v});
-      document.querySelectorAll('[data-cur]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-cur')===c)});
       document.querySelectorAll('select[data-budget]').forEach(function(sel){
         var keep=sel.options[0].outerHTML;
         sel.innerHTML=keep+p.budget.map(function(o){return '<option>'+o+'</option>'}).join('')+'<option>Not sure yet</option>';
@@ -31,10 +29,8 @@
       document.querySelectorAll('input[name=currency]').forEach(function(i){i.value=c});
       document.querySelectorAll('[data-cur-only]').forEach(function(el){el.hidden=el.getAttribute('data-cur-only')!==c});
       document.documentElement.setAttribute('data-currency',c);
-      if(save){try{localStorage.setItem('pixorik-currency',c)}catch(e){}}
     };
-    document.querySelectorAll('[data-cur]').forEach(function(b){b.addEventListener('click',function(){setCur(b.getAttribute('data-cur'),true)})});
-    setCur(guess(),false);
+    setCur(guess());
   }
 
   // "Choose <plan>" buttons note the plan in the form
