@@ -55,3 +55,12 @@ CAMPAIGN PAGES, PRICING AND WHATSAPP (Dec 2026)
       https://pixorik.com/salon-booking-website/?currency=GBP
   - What each plan (Starter, Booking, Pro) includes: TIERS in tools/build_campaigns.py.
   - Every enquiry email says which page, plan and currency it came from.
+
+BLOG ("THE OWNER'S PLAYBOOK", Dec 2026)
+  - Lives at /blog/. Articles are in tools/blog_posts.py (simple text format, explained at the top).
+  - To add an article: copy one entry, put it FIRST in the list, then run
+      python3 tools/build_blog.py
+      python3 tools/build_campaigns.py   (so the footer of the campaign pages shows the newest titles)
+  - build_blog.py also writes sitemap.xml, robots.txt and blog/feed.xml, and puts the three newest
+    article links in the home page footer.
+  - After the first deploy, submit https://pixorik.com/sitemap.xml in Google Search Console.
