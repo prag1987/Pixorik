@@ -10,6 +10,9 @@ and are filled in on the visitor's device (INR in India, GBP in the UK, USD else
 """
 from html import escape
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://pixorik.com"
@@ -310,6 +313,8 @@ def page(p, by_slug):
     related = "".join(
         f'<a class="chip" href="../{r}/">{e(by_slug[r]["eyebrow"].replace("Booking websites for ", "").replace("Websites for ", "").replace("Slot booking websites for ", "").capitalize())} →</a>'
         for r in p["related"])
+    from blog_posts import POSTS as BLOG_POSTS
+    blog_links = "".join(f'<a href="../blog/{b["slug"]}/">{e(b["link"])}</a>' for b in BLOG_POSTS[:3])
     all_links = "".join(
         f'<a href="../{q["slug"]}/">{e(q["product"])}</a>' for q in PAGES)
     demo_honest = (f'{e(p["product"])} is a live client site. Please don’t make a real booking unless you mean it.'
@@ -497,6 +502,7 @@ def page(p, by_slug):
     <div><a href="../" class="brand" style="font-size:19px"><img src="../assets/brand/pixorik-logo.svg" alt="" style="height:24px">Pixorik</a><p style="margin-top:10px">© 2026 Pixorik. Apps and booking websites.</p></div>
     <div class="foot-cols">
       <div><b>Booking websites</b>{all_links}</div>
+      <div><b>The Owner's Playbook</b>{blog_links}<a href="../blog/">All articles →</a></div>
       <div><b>Pixorik</b><a href="../">Home</a><a href="../#work">Apps we've built</a><a href="../privacy/">Privacy</a><a href="mailto:contact@pixorik.com">contact@pixorik.com</a></div>
       <div><b>Follow Pixorik</b><a href="https://www.linkedin.com/company/pixorik/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/pixorik.studio/" target="_blank" rel="noopener">Instagram ↗</a></div>
     </div>
