@@ -124,7 +124,7 @@ PAGES = [
         "slug": "skin-clinic-website",
         "acc": "#8B4BB8", "acc_soft": "#F1E7F8",
         "title": "Skin clinic booking website | Pixorik",
-        "desc": "A skin and aesthetics clinic website where clients choose a treatment and a specialist, leave a deposit and the room is held. With a skincare shop and results page.",
+        "desc": "A skin clinic website where clients pick a treatment and specialist, pay a deposit and the room is held. Includes a skincare shop and results page.",
         "eyebrow": "Booking websites for skin and aesthetics clinics",
         "h1": 'Turn browsers into <span class="acc">booked treatments.</span>',
         "lead": "Clients compare treatments, see real results, choose their specialist and book with a deposit that holds the room. Your skincare range sells online between visits.",
@@ -399,7 +399,7 @@ def page(p, by_slug):
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1><span class="eyebrow"><i></i>{e(p["eyebrow"])}</span><span class="h1-t">{p["h1"]}</span></h1>
+      <h1><span class="eyebrow"><i></i>{e(p["eyebrow"])}</span> <span class="h1-t">{p["h1"]}</span></h1>
       <p class="lead">{e(p["lead"])}</p>
       <div class="hero-cta">
         <a href="#contact" class="btn btn-ink">Get a free demo for my {e(p["noun"])}</a>

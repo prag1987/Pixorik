@@ -218,7 +218,7 @@ def index_page():
           "description": BLOG_TAGLINE, "publisher": {"@type": "Organization", "name": "Pixorik", "url": SITE + "/"},
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{url}{p['slug']}/", "datePublished": p["date"]} for p in POSTS]}
     cards = "".join(card(p, up) for p in POSTS)
-    return head(f"{BLOG_NAME}: booking and growth guides for local businesses | Pixorik", BLOG_TAGLINE, url, POSTS[0]["img"], up,
+    return head(f"{BLOG_NAME}: salon and clinic booking guides | Pixorik", BLOG_TAGLINE, url, POSTS[0]["img"], up,
                 extra=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n') + nav(up) + f"""
 <main id="main">
 <header class="blog-hero">
@@ -235,12 +235,12 @@ def index_page():
 """ + cta_box(up, "salon-booking-website") + "</main>\n" + footer(up)
 
 
-def cta_box(up, cta):
+def cta_box(up, cta, narrow=False):
     noun, label = CAMPAIGNS[cta]
     wa = f"Hi Pixorik, I read your blog and want a booking website for my {noun}."
     return f"""
-<section style="padding-top:0">
-  <div class="wrap">
+<section class="cta-sec">
+  <div class="wrap{' narrow' if narrow else ''}">
     <div class="blog-cta">
       <div><h2>Want this working for your {e(noun)}?</h2><p>We build booking websites in your brand, with fixed prices and no commission on bookings. Free 15-minute call, no obligation.</p></div>
       <div class="bc-btns"><a class="btn btn-wa" data-wa data-wa-text="{e(wa)}" hidden>Chat on WhatsApp</a><a class="btn btn-ink" href="{up}{cta}/">{e(label)} →</a><a class="btn btn-line" href="{up}{cta}/#pricing">See prices</a></div>
@@ -274,7 +274,7 @@ def post_page(p):
              f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={share_url}" target="_blank" rel="noopener">LinkedIn</a>'
              f'<a href="https://wa.me/?text={quote(p["title"] + " " + share_url)}" target="_blank" rel="noopener">WhatsApp</a>'
              f'<a href="https://twitter.com/intent/tweet?url={share_url}" target="_blank" rel="noopener">X</a></div>')
-    return head(p["seo_title"], p["desc"], url, p["img"], up, og_type="article", extra=extra) + nav(up) + f"""
+    return head(p["seo_title"], p.get("meta", p["desc"]), url, p["img"], up, og_type="article", extra=extra) + nav(up) + f"""
 <main id="main">
 <article class="post">
   <header class="post-head">
@@ -295,7 +295,7 @@ def post_page(p):
     {share}
   </div>
 </article>
-""" + cta_box(up, p["cta"]) + f"""
+""" + cta_box(up, p["cta"], narrow=True) + f"""
 <section style="padding-top:0">
   <div class="wrap">
     <div class="head"><span class="kicker">Keep reading</span><h2>More from {e(BLOG_NAME)}</h2></div>
