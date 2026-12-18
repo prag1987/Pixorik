@@ -16,6 +16,7 @@ Newest article first. "date" is ISO (YYYY-MM-DD). "cta" is the campaign page the
 POSTS = [
     {
         "slug": "salon-bookings-at-midnight",
+        "meta": "Most salon enquiries arrive when you're closed or busy. Why online booking fills more chairs than calls and Instagram DMs, and how to set it up.",  # <=155 chars, for search results; "desc" is the longer on-page lead
         "title": "Your salon gets booking requests at midnight. Who's answering?",
         "link": "Your salon's best clients book at midnight",
         "seo_title": "Salon online booking: stop losing clients after hours | Pixorik",
@@ -79,6 +80,7 @@ That last step matters most. The link in your Instagram bio turns every reel int
     },
     {
         "slug": "fresha-new-client-fee-explained",
+        "meta": "Fresha and Booksy charge per team member and take a commission on new clients. How those fees add up, and when your own booking site costs less.",  # <=155 chars, for search results; "desc" is the longer on-page lead
         "title": "Fresha's 20% new client fee, explained (and when your own booking site wins)",
         "link": "The 20% fee hiding in your booking app",
         "seo_title": "Fresha new client fee explained, and a Fresha alternative | Pixorik",
@@ -148,6 +150,7 @@ Sources: [Fresha pricing](https://www.fresha.com/pricing), [Fresha new client fe
     },
     {
         "slug": "stop-salon-no-shows",
+        "meta": "No-shows cost salons and clinics real money every month. Seven practical fixes, from reminders to deposits, that cut no-shows without upsetting clients.",  # <=155 chars, for search results; "desc" is the longer on-page lead
         "title": "No-shows are eating your Saturdays. 7 fixes that actually work",
         "link": "7 ways to stop no-shows for good",
         "seo_title": "How to reduce no-shows at your salon or clinic: 7 fixes | Pixorik",
@@ -211,6 +214,7 @@ Source: [Fresha UK cancellations study](https://www.fresha.com/en-GB/blog/cancel
     },
     {
         "slug": "salon-booking-website-cost",
+        "meta": "What a salon or clinic booking website really costs in India, the UK and the US: setup, monthly fees, hidden costs and what to ask before you pay.",  # <=155 chars, for search results; "desc" is the longer on-page lead
         "title": "What a salon booking website really costs in 2027 (India, UK and US)",
         "link": "What a booking website really costs",
         "seo_title": "Salon booking website cost in India, UK and US (2027 guide) | Pixorik",
