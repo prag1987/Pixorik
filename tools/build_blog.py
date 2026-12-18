@@ -39,7 +39,7 @@ CAMPAIGNS = {
 STATIC_PAGES = ["", "privacy/", "privacy-shorts-autoscroll/"] + [f"{s}/" for s in CAMPAIGNS]
 
 
-PORTAL_SIZE = {"tch.webp": (822, 513)}  # every other portal screenshot is 960x600
+PORTAL_SIZE = {"tch.webp": (822, 513), "assets/blog/pixorik-pagespeed.webp": (1600, 900)}  # every other portal screenshot is 960x600
 IMG_ALT = {
     "bloom.webp": "Bloom Makeovers salon booking website built by Pixorik",
     "coal.webp": "Coal and Curls hair salon website with deposit booking",
@@ -47,6 +47,7 @@ IMG_ALT = {
     "dermelle.webp": "Dermelle Skin Clinic website with treatment booking",
     "tch.webp": "The Concept Headquarters restaurant website with table reservations",
     "dsh.webp": "Dynamic Sports Hub turf slot booking website",
+    "assets/blog/pixorik-pagespeed.webp": "Google PageSpeed Insights scores for pixorik.com: mobile 99 performance, 100 accessibility, 100 best practices, 100 SEO",
 }
 
 
@@ -116,6 +117,11 @@ def render_body(md):
     return "\n".join(out), toc
 
 
+def img_path(img):
+    """'bloom.webp' means assets/portals/bloom.webp; a path with a slash is from the site root."""
+    return img if "/" in img else f"assets/portals/{img}"
+
+
 def nice_date(iso):
     d = date.fromisoformat(iso)
     return f"{d.day} {d.strftime('%B %Y')}"
@@ -127,7 +133,7 @@ SOCIAL = ('<div class="social"><a href="https://www.linkedin.com/company/pixorik
           '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></div>')
 
 
-def head(title, desc, url, img, up, og_type="website", extra=""):
+def head(title, desc, url, img, up, og_type="website", extra="", og="assets/og/blog.jpg"):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -143,13 +149,13 @@ def head(title, desc, url, img, up, og_type="website", extra=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/og/blog.jpg">
+<meta property="og:image" content="{SITE}/{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{SITE}/assets/og/blog.jpg">
+<meta name="twitter:image" content="{SITE}/{og}">
 {extra}<link rel="icon" href="{up}assets/brand/pixorik-logo.svg" type="image/svg+xml">
 <link rel="icon" href="{up}assets/brand/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{up}assets/brand/apple-touch-icon.png">
@@ -206,7 +212,7 @@ def footer(up):
 
 def card(p, up):
     return f"""<a class="post-card" href="{up}blog/{p["slug"]}/">
-        <div class="pc-img"><img src="{up}assets/portals/{p["img"]}" alt="{e(IMG_ALT[p["img"]])}" loading="lazy" width="{PORTAL_SIZE.get(p["img"], (960, 600))[0]}" height="{PORTAL_SIZE.get(p["img"], (960, 600))[1]}"></div>
+        <div class="pc-img"><img src="{up}{img_path(p["img"])}" alt="{e(IMG_ALT[p["img"]])}" loading="lazy" width="{PORTAL_SIZE.get(p["img"], (960, 600))[0]}" height="{PORTAL_SIZE.get(p["img"], (960, 600))[1]}"></div>
         <div class="pc-body"><span class="pc-kicker">{e(p["kicker"])} · {p["read"]} min read</span><h3>{e(p["link"])}</h3><p>{e(p["desc"])}</p><span class="pc-more">Read the guide →</span></div>
       </a>"""
 
@@ -256,7 +262,7 @@ def post_page(p):
     body, toc = render_body(p["body"])
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
           "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "mainEntityOfPage": url,
-          "image": f"{SITE}/assets/og/blog.jpg",
+          "image": f"{SITE}/{p.get('og', 'assets/og/blog.jpg')}",
           "author": {"@type": "Organization", "name": "Pixorik", "url": SITE + "/"},
           "publisher": {"@type": "Organization", "name": "Pixorik", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/brand/apple-touch-icon.png"}}}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -274,7 +280,7 @@ def post_page(p):
              f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={share_url}" target="_blank" rel="noopener">LinkedIn</a>'
              f'<a href="https://wa.me/?text={quote(p["title"] + " " + share_url)}" target="_blank" rel="noopener">WhatsApp</a>'
              f'<a href="https://twitter.com/intent/tweet?url={share_url}" target="_blank" rel="noopener">X</a></div>')
-    return head(p["seo_title"], p.get("meta", p["desc"]), url, p["img"], up, og_type="article", extra=extra) + nav(up) + f"""
+    return head(p["seo_title"], p.get("meta", p["desc"]), url, p["img"], up, og_type="article", extra=extra, og=p.get("og", "assets/og/blog.jpg")) + nav(up) + f"""
 <main id="main">
 <article class="post">
   <header class="post-head">
@@ -287,7 +293,7 @@ def post_page(p):
     </div>
   </header>
   <div class="wrap narrow">
-    <figure class="post-img"><img src="{up}assets/portals/{p["img"]}" alt="{e(IMG_ALT[p["img"]])}" width="{PORTAL_SIZE.get(p["img"], (960, 600))[0]}" height="{PORTAL_SIZE.get(p["img"], (960, 600))[1]}" fetchpriority="high"></figure>
+    <figure class="post-img"><img src="{up}{img_path(p["img"])}" alt="{e(IMG_ALT[p["img"]])}" width="{PORTAL_SIZE.get(p["img"], (960, 600))[0]}" height="{PORTAL_SIZE.get(p["img"], (960, 600))[1]}" fetchpriority="high"></figure>
     <details class="toc" open><summary>In this guide</summary><ol>{toc_html}</ol></details>
     <div class="prose">
 {body}

@@ -15,6 +15,76 @@ Newest article first. "date" is ISO (YYYY-MM-DD). "cta" is the campaign page the
 
 POSTS = [
     {
+        "slug": "website-speed-score-bookings",
+        "meta": "Our own site scores 99 on Google PageSpeed for mobile. Why speed and SEO decide whether a salon or clinic gets the booking, and how to test yours in a minute.",
+        "title": "Our website scores 99 on Google. Here's why that matters for your bookings",
+        "link": "Our site scores 99 on Google. Does yours?",
+        "seo_title": "Website speed and SEO for salons and clinics: why it matters",
+        "desc": "pixorik.com scores 99 for performance and 100 for SEO on Google PageSpeed Insights. Here is what those scores mean, why a slow site quietly loses bookings, and how to test your own website in one minute.",
+        "kicker": "Speed and SEO",
+        "date": "2026-12-18",
+        "read": 5,
+        "img": "assets/blog/pixorik-pagespeed.webp",
+        "og": "assets/og/pagespeed.jpg",
+        "cta": "salon-booking-website",
+        "body": """
+We ran our own website through Google's free speed test, PageSpeed Insights, on 18 December 2026. On mobile it scored **99 for performance and a perfect 100 for accessibility, best practices and SEO.** On desktop: 99, 96, 100 and 100.
+
+We are sharing it for one simple reason. If we build your booking website, this is the standard it gets built to.
+
+## What these four scores mean
+
+Google's test checks your page the way a phone on an average connection would see it, and gives four scores out of 100:
+
+- **Performance:** how fast the page appears and becomes usable. Above 90 is green, which Google calls good.
+- **Accessibility:** whether everyone can use it, including people with weak eyesight or who use a screen reader. Clear text, good contrast, labelled buttons.
+- **Best practices:** security and modern, error-free code.
+- **SEO:** whether Google can read and understand the page: titles, descriptions, links and mobile-friendliness.
+
+## Why speed decides who gets the booking
+
+Your client is standing at a bus stop with one bar of signal, comparing three salons. The one that opens first gets the first look, and often the booking.
+
+Google's own research on mobile pages found that **53% of visits are abandoned if a page takes longer than 3 seconds to load**, and that the chance of someone leaving rises sharply with every extra second.
+
+> A beautiful website that loads slowly is a beautiful website nobody sees.
+
+## Does speed help you rank on Google?
+
+Yes, but honestly, it is not the only thing. Google says it uses page experience signals like speed, called Core Web Vitals, in its ranking systems. It also says great, relevant content matters more.
+
+Think of it like a shop. Good products bring people in. A clean, quick, easy shop makes them stay and buy. A fast, well-built site gives your good reviews, photos and prices the best chance to show up and convert.
+
+## Why most small business sites score badly
+
+Most local business websites we test land in the orange or red. The usual reasons are:
+
+- **Heavy page builders and plugins** that load code the page never uses.
+- **Huge photos**, straight from the camera, sometimes 5 MB each.
+- **Cheap shared hosting** that is far from your visitors.
+- **Pop-ups, sliders and chat widgets** all loading before your content.
+- **Missing basics** like page titles, descriptions and text for images, so Google can't tell what the page is about.
+
+## How we build for 99
+
+- **Phone first.** Every page is designed for a phone, then scaled up.
+- **Light, modern images** (WebP), sized to the screen they are shown on.
+- **No bloat.** No heavy theme or page builder, only the code the page needs.
+- **Fast global hosting**, so the site opens quickly in Lucknow, London or Austin.
+- **SEO built in:** page titles, descriptions, Google-friendly structured data and a sitemap, from day one.
+
+## Test your own website in one minute
+
+1. Open [PageSpeed Insights](https://pagespeed.web.dev/) on your laptop or phone.
+2. Paste your website address and press **Analyze**.
+3. Look at the four circles. Check the **Mobile** tab first, because most of your clients book from a phone.
+
+Green (90 to 100) is good. Orange (50 to 89) needs work. Red (below 50) is costing you clients right now.
+
+Not sure what your score means? Send us your website link on WhatsApp and we will tell you your score and the three fixes that would help most, free.
+""",
+    },
+    {
         "slug": "salon-bookings-at-midnight",
         "meta": "Most salon enquiries arrive when you're closed or busy. Why online booking fills more chairs than calls and Instagram DMs, and how to set it up.",  # <=155 chars, for search results; "desc" is the longer on-page lead
         "title": "Your salon gets booking requests at midnight. Who's answering?",
