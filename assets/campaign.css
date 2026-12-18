@@ -155,7 +155,12 @@ section{padding:96px 0}
 .perks{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
 .perks li{display:flex;gap:12px;align-items:center;color:rgba(255,255,255,.88)}
 .perks li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky);flex-shrink:0}
-.reach{display:flex;flex-direction:column;gap:12px;align-items:flex-start;color:rgba(255,255,255,.74)}
+.reach{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:480px}
+.reach .social{display:contents}
+.reach .btn,.reach-pill,.reach .social a{width:100%;justify-content:center;white-space:nowrap;height:48px;padding:0 12px;font-size:14.5px;font-weight:600;border-radius:999px;box-sizing:border-box}
+.reach-pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.28);color:#fff;text-decoration:none}
+.reach-pill:hover{background:rgba(255,255,255,.1);border-color:#fff}
+@media(max-width:520px){.reach{max-width:none}.reach .btn,.reach-pill{grid-column:1/-1}}
 .mail{color:var(--sky);font-weight:600;text-decoration:none;border-bottom:1.5px solid rgba(162,217,247,.4)}
 form{display:flex;flex-direction:column;gap:16px;background:var(--white);color:var(--ink);border-radius:20px;padding:30px}
 @media(max-width:600px){form{padding:22px}}
