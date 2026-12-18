@@ -8,6 +8,7 @@ Edit the PAGES list (copy) and run:   python3 tools/build_campaigns.py
 Prices and the WhatsApp number are NOT here: they live in assets/site-config.js
 and are filled in on the visitor's device (INR in India, GBP in the UK, USD elsewhere).
 """
+import json
 from html import escape
 from pathlib import Path
 import sys
@@ -16,6 +17,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://pixorik.com"
+OG_IMAGE = {  # 1200x630 share cards in assets/og/
+    "salon-booking-website": "salon", "hair-salon-deposit-booking": "hair-salon",
+    "dental-clinic-website": "dental", "skin-clinic-website": "skin",
+    "restaurant-website": "restaurant", "turf-booking-website": "turf",
+}
+PORTAL_SIZE = {"tch.webp": (822, 513)}  # every other portal screenshot is 960x600
 FORM_KEY = "8918f144-dcab-4cf5-a851-1bbaf1717746"  # same Web3Forms key as the home page
 
 PAGES = [
@@ -321,6 +328,22 @@ def page(p, by_slug):
                    if p["live"] else
                    f'{e(p["product"])} is a demo we built to show the flow. Your site uses your own name, photos and prices.')
     wa_text = f'Hi Pixorik, I saw the {p["product"]} example and want a booking website for my {p["noun"]}.'
+    pw, ph = PORTAL_SIZE.get(p["img"], (960, 600))
+    og = f'{SITE}/assets/og/{OG_IMAGE[p["slug"]]}.jpg'
+    page_url = f'{SITE}/{p["slug"]}/'
+    service_ld = json.dumps({
+        "@context": "https://schema.org", "@type": "Service",
+        "name": p["title"].split(" | ")[0], "serviceType": p["title"].split(" | ")[0],
+        "description": p["desc"], "url": page_url, "image": og,
+        "provider": {"@type": "Organization", "name": "Pixorik", "url": SITE + "/",
+                     "sameAs": ["https://www.linkedin.com/company/pixorik/", "https://www.instagram.com/pixorik.studio/"]},
+        "areaServed": ["IN", "US", "GB", "AE", "QA"],
+    }, ensure_ascii=False)
+    crumbs_ld = json.dumps({
+        "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": p["title"].split(" | ")[0], "item": page_url},
+        ]}, ensure_ascii=False)
     faq_ld = ",".join(
         '{"@type":"Question","name":%s,"acceptedAnswer":{"@type":"Answer","text":%s}}' % (_j(q), _j(a))
         for q, a in p["faq"] + COMMON_FAQ)
@@ -339,10 +362,19 @@ def page(p, by_slug):
 <meta property="og:title" content="{e(p["title"])}">
 <meta property="og:description" content="{e(p["desc"])}">
 <meta property="og:url" content="{SITE}/{p["slug"]}/">
-<meta property="og:image" content="{SITE}/assets/portals/{p["img"]}">
+<meta property="og:image" content="{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(p["title"])}">
+<meta name="twitter:description" content="{e(p["desc"])}">
+<meta name="twitter:image" content="{og}">
+<script type="application/ld+json">{service_ld}</script>
+<script type="application/ld+json">{crumbs_ld}</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{faq_ld}]}}</script>
 <link rel="icon" href="../assets/brand/pixorik-logo.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -354,7 +386,7 @@ def page(p, by_slug):
 
 <nav class="nav">
   <div class="wrap nav-in">
-    <a href="../" class="brand"><img src="../assets/brand/pixorik-logo.svg" alt="">Pixorik</a>
+    <a href="../" class="brand"><img src="../assets/brand/pixorik-logo.svg" alt="Pixorik logo" width="34" height="30">Pixorik</a>
     <div class="nav-links"><a href="#features">Features</a><a href="#demo">Live example</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
     <div class="nav-right">
       <a class="btn btn-wa btn-sm" data-wa data-wa-text="{e(wa_text)}" hidden>WhatsApp</a>
@@ -363,11 +395,11 @@ def page(p, by_slug):
   </div>
 </nav>
 
+<main id="main">
 <header class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow"><i></i>{e(p["eyebrow"])}</div>
-      <h1>{p["h1"]}</h1>
+      <h1><span class="eyebrow"><i></i>{e(p["eyebrow"])}</span><span class="h1-t">{p["h1"]}</span></h1>
       <p class="lead">{e(p["lead"])}</p>
       <div class="hero-cta">
         <a href="#contact" class="btn btn-ink">Get a free demo for my {e(p["noun"])}</a>
@@ -376,7 +408,7 @@ def page(p, by_slug):
       <ul class="ticks"><li>Designed in your brand</li><li>Works on every phone</li><li>You approve before launch</li></ul>
     </div>
     <a class="shot" href="{e(p["url"])}" target="_blank" rel="noopener" aria-label="Open the {e(p["product"])} site">
-      <div class="win"><div class="bar"><i></i><i></i><i></i><span>{e(p["display"])}</span></div><img src="../assets/portals/{p["img"]}" alt="{e(p["img_alt"])}" width="960" height="600"></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>{e(p["display"])}</span></div><img src="../assets/portals/{p["img"]}" alt="{e(p["img_alt"])}" width="{pw}" height="{ph}" fetchpriority="high"></div>
       <div class="badge">{tag}<b>{e(p["product"])}</b><small>{e(p["where"])}</small></div>
     </a>
   </div>
@@ -407,7 +439,7 @@ def page(p, by_slug):
         <p class="honest">{demo_honest}</p>
       </div>
       <a class="shot" href="{e(p["url"])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <div class="win"><div class="bar"><i></i><i></i><i></i><span>{e(p["display"])}</span></div><img src="../assets/portals/{p["img"]}" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="win"><div class="bar"><i></i><i></i><i></i><span>{e(p["display"])}</span></div><img src="../assets/portals/{p["img"]}" alt="{e(p["product"])} booking flow on a phone and desktop" loading="lazy" width="{pw}" height="{ph}"></div>
       </a>
     </div>
   </div>
@@ -497,9 +529,11 @@ def page(p, by_slug):
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap foot">
-    <div><a href="../" class="brand" style="font-size:19px"><img src="../assets/brand/pixorik-logo.svg" alt="" style="height:24px">Pixorik</a><p style="margin-top:10px">© 2026 Pixorik. Apps and booking websites.</p></div>
+    <div><a href="../" class="brand" style="font-size:19px"><img src="../assets/brand/pixorik-logo.svg" alt="Pixorik logo" width="27" height="24" style="height:24px">Pixorik</a><p style="margin-top:10px">© 2026 Pixorik. Apps and booking websites.</p></div>
     <div class="foot-cols">
       <div><b>Booking websites</b>{all_links}</div>
       <div><b>The Owner's Playbook</b>{blog_links}<a href="../blog/">All articles →</a></div>
