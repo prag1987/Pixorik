@@ -9,7 +9,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 @media(max-width:600px){.wrap{padding:0 16px}}
@@ -201,3 +201,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:72px}
 .social{display:flex;gap:10px;flex-wrap:wrap}
 .social a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:14px;font-weight:600}
 .social a:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* Keyword line sits inside the H1 (SEO) but keeps the small pill look */
+.hero h1 .eyebrow{font-size:14px;line-height:1.4;font-weight:600;letter-spacing:0;word-spacing:0;color:var(--ink)}
+.hero h1 .h1-t{display:block}

@@ -39,6 +39,17 @@ CAMPAIGNS = {
 STATIC_PAGES = ["", "privacy/", "privacy-shorts-autoscroll/"] + [f"{s}/" for s in CAMPAIGNS]
 
 
+PORTAL_SIZE = {"tch.webp": (822, 513)}  # every other portal screenshot is 960x600
+IMG_ALT = {
+    "bloom.webp": "Bloom Makeovers salon booking website built by Pixorik",
+    "coal.webp": "Coal and Curls hair salon website with deposit booking",
+    "molara.webp": "Molara Dental Care clinic website with online booking",
+    "dermelle.webp": "Dermelle Skin Clinic website with treatment booking",
+    "tch.webp": "The Concept Headquarters restaurant website with table reservations",
+    "dsh.webp": "Dynamic Sports Hub turf slot booking website",
+}
+
+
 def e(s):
     return escape(s, quote=True)
 
@@ -132,9 +143,16 @@ def head(title, desc, url, img, up, og_type="website", extra=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE}/assets/portals/{img}">
+<meta property="og:image" content="{SITE}/assets/og/blog.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{SITE}/assets/og/blog.jpg">
 {extra}<link rel="icon" href="{up}assets/brand/pixorik-logo.svg" type="image/svg+xml">
+<link rel="icon" href="{up}assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{up}assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -150,7 +168,7 @@ def nav(up):
     return f"""
 <nav class="nav">
   <div class="wrap nav-in">
-    <a href="{up}" class="brand"><img src="{up}assets/brand/pixorik-logo.svg" alt="">Pixorik</a>
+    <a href="{up}" class="brand"><img src="{up}assets/brand/pixorik-logo.svg" alt="Pixorik logo" width="34" height="30">Pixorik</a>
     <div class="nav-links"><a href="{up}blog/">Playbook</a><a href="{up}salon-booking-website/">Booking websites</a><a href="{up}salon-booking-website/#pricing">Pricing</a><a href="{up}#work">Apps</a></div>
     <div class="nav-right">
       <a class="btn btn-wa btn-sm" data-wa data-wa-text="Hi Pixorik, I read your blog and want to know more about a booking website." hidden>WhatsApp</a>
@@ -170,7 +188,7 @@ def footer(up):
     return f"""
 <footer>
   <div class="wrap foot">
-    <div><a href="{up}" class="brand" style="font-size:19px"><img src="{up}assets/brand/pixorik-logo.svg" alt="" style="height:24px">Pixorik</a><p style="margin-top:10px">© 2026 Pixorik. Apps and booking websites.</p></div>
+    <div><a href="{up}" class="brand" style="font-size:19px"><img src="{up}assets/brand/pixorik-logo.svg" alt="Pixorik logo" width="27" height="24" style="height:24px">Pixorik</a><p style="margin-top:10px">© 2026 Pixorik. Apps and booking websites.</p></div>
     <div class="foot-cols">
       <div><b>Booking websites</b>{camp}</div>
       <div><b>{e(BLOG_NAME)}</b>{posts}<a href="{up}blog/">All articles →</a></div>
@@ -188,7 +206,7 @@ def footer(up):
 
 def card(p, up):
     return f"""<a class="post-card" href="{up}blog/{p["slug"]}/">
-        <div class="pc-img"><img src="{up}assets/portals/{p["img"]}" alt="" loading="lazy" width="960" height="600"></div>
+        <div class="pc-img"><img src="{up}assets/portals/{p["img"]}" alt="{e(IMG_ALT[p["img"]])}" loading="lazy" width="{PORTAL_SIZE.get(p["img"], (960, 600))[0]}" height="{PORTAL_SIZE.get(p["img"], (960, 600))[1]}"></div>
         <div class="pc-body"><span class="pc-kicker">{e(p["kicker"])} · {p["read"]} min read</span><h3>{e(p["link"])}</h3><p>{e(p["desc"])}</p><span class="pc-more">Read the guide →</span></div>
       </a>"""
 
@@ -202,6 +220,7 @@ def index_page():
     cards = "".join(card(p, up) for p in POSTS)
     return head(f"{BLOG_NAME}: booking and growth guides for local businesses | Pixorik", BLOG_TAGLINE, url, POSTS[0]["img"], up,
                 extra=f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n') + nav(up) + f"""
+<main id="main">
 <header class="blog-hero">
   <div class="wrap">
     <div class="eyebrow"><i></i>The Pixorik blog</div>
@@ -213,7 +232,7 @@ def index_page():
 <section style="padding-top:0">
   <div class="wrap"><div class="post-grid">{cards}</div></div>
 </section>
-""" + cta_box(up, "salon-booking-website") + footer(up)
+""" + cta_box(up, "salon-booking-website") + "</main>\n" + footer(up)
 
 
 def cta_box(up, cta):
@@ -237,9 +256,9 @@ def post_page(p):
     body, toc = render_body(p["body"])
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
           "datePublished": p["date"], "dateModified": p.get("updated", p["date"]), "mainEntityOfPage": url,
-          "image": f"{SITE}/assets/portals/{p['img']}",
+          "image": f"{SITE}/assets/og/blog.jpg",
           "author": {"@type": "Organization", "name": "Pixorik", "url": SITE + "/"},
-          "publisher": {"@type": "Organization", "name": "Pixorik", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/brand/pixorik-logo.svg"}}}
+          "publisher": {"@type": "Organization", "name": "Pixorik", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/brand/apple-touch-icon.png"}}}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Pixorik", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": BLOG_NAME, "item": f"{SITE}/blog/"},
@@ -256,6 +275,7 @@ def post_page(p):
              f'<a href="https://wa.me/?text={quote(p["title"] + " " + share_url)}" target="_blank" rel="noopener">WhatsApp</a>'
              f'<a href="https://twitter.com/intent/tweet?url={share_url}" target="_blank" rel="noopener">X</a></div>')
     return head(p["seo_title"], p["desc"], url, p["img"], up, og_type="article", extra=extra) + nav(up) + f"""
+<main id="main">
 <article class="post">
   <header class="post-head">
     <div class="wrap narrow">
@@ -267,7 +287,7 @@ def post_page(p):
     </div>
   </header>
   <div class="wrap narrow">
-    <figure class="post-img"><img src="{up}assets/portals/{p["img"]}" alt="" width="960" height="600"></figure>
+    <figure class="post-img"><img src="{up}assets/portals/{p["img"]}" alt="{e(IMG_ALT[p["img"]])}" width="{PORTAL_SIZE.get(p["img"], (960, 600))[0]}" height="{PORTAL_SIZE.get(p["img"], (960, 600))[1]}" fetchpriority="high"></figure>
     <details class="toc" open><summary>In this guide</summary><ol>{toc_html}</ol></details>
     <div class="prose">
 {body}
@@ -282,6 +302,7 @@ def post_page(p):
     <div class="post-grid">{more}</div>
   </div>
 </section>
+</main>
 """ + footer(up)
 
 
