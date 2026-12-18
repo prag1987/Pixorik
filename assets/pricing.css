@@ -25,7 +25,7 @@
 .price-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .price-top p{color:var(--muted);font-size:15px}
 .prices{grid-template-columns:repeat(3,1fr)}
-@media(max-width:980px){.prices{grid-template-columns:1fr}}
+@media(max-width:980px){.prices{grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto}}
 .price{position:relative}
 .price.main{box-shadow:0 30px 60px -34px rgba(10,15,47,.45)}
 .pop{position:absolute;top:-13px;left:32px;background:var(--acc);color:#fff;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
