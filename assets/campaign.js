@@ -8,7 +8,7 @@
     a.target='_blank';a.rel='noopener';a.hidden=false;
   });
 
-  // prices by country: India -> INR, UK -> GBP, everyone else -> USD (see site-config.js)
+  // prices by country: India -> INR, UK -> GBP, UAE -> AED, Qatar -> QAR, everyone else -> USD (see site-config.js)
   var P=window.PIXORIK&&window.PIXORIK.prices;
   if(P){
     var guess=function(){
@@ -17,6 +17,8 @@
       var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
       if(/^Asia\/(Kolkata|Calcutta)$/.test(tz))return 'INR';
       if(/^Europe\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)$/.test(tz))return 'GBP';
+      if(tz==='Asia/Dubai')return 'AED';
+      if(tz==='Asia/Qatar')return 'QAR';
       return 'USD';
     };
     var setCur=function(c){
